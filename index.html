@@ -1,196 +1,368 @@
+
+
 <!DOCTYPE html>
 
 <html lang="en">
 
 <head>
 
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>LIFELOOP</title>
+<title>LIFELOOP</title>
 
-  <style>
+<style>
 
-    * {
+* {
 
-      box-sizing: border-box;
+  box-sizing: border-box;
 
-    }
+}
 
-    body {
+body {
 
-      margin: 0;
+  margin: 0;
 
-      font-family: Arial, sans-serif;
+  font-family: Arial, sans-serif;
 
-      background: #f5f7fa;
+  background: #f4f7fb;
 
-      color: #172033;
+  color: #172033;
 
-    }
+}
 
-    header {
+header {
 
-      background: #142b49;
+  background: #142b49;
 
-      color: white;
+  color: white;
 
-      padding: 25px 15px;
+  text-align: center;
 
-      text-align: center;
+  padding: 28px 15px;
 
-    }
+}
 
-    header h1 {
+header h1 {
 
-      margin: 0;
+  font-size: 34px;
 
-      font-size: 34px;
+  letter-spacing: 3px;
 
-      letter-spacing: 3px;
+  margin: 0;
 
-    }
+}
 
-    header p {
+header p {
 
-      color: #c8d8ec;
+  color: #c8d8ec;
 
-      margin-bottom: 0;
+}
 
-    }
+main {
 
-    main {
+  max-width: 650px;
 
-      max-width: 650px;
+  margin: 35px auto;
 
-      margin: 45px auto;
+  padding: 18px;
 
-      padding: 20px;
+  text-align: center;
 
-      text-align: center;
+}
 
-    }
+.intro {
 
-    h2 {
+  color: #64748b;
 
-      font-size: 32px;
+  line-height: 1.7;
 
-    }
+}
 
-    .intro {
+.card, .form-box {
 
-      color: #64748b;
+  background: white;
 
-      line-height: 1.7;
+  padding: 25px;
 
-    }
+  margin: 25px 0;
 
-    .card {
+  border-radius: 17px;
 
-      background: white;
+  box-shadow: 0 4px 18px #0000000d;
 
-      padding: 25px;
+}
 
-      margin-top: 25px;
+button {
 
-      border-radius: 16px;
+  background: #176bce;
 
-      box-shadow: 0 4px 18px #0000000d;
+  color: white;
 
-    }
+  border: none;
 
-    button {
+  padding: 14px 24px;
 
-      background: #176bce;
+  border-radius: 9px;
 
-      color: white;
+  font-size: 16px;
 
-      border: none;
+  cursor: pointer;
 
-      padding: 14px 25px;
+}
 
-      border-radius: 9px;
+.form-box {
 
-      font-size: 16px;
+  display: none;
 
-      cursor: pointer;
+  text-align: left;
 
-    }
+}
 
-    footer {
+.form-box h2 {
 
-      text-align: center;
+  text-align: center;
 
-      padding: 25px;
+}
 
-      color: #64748b;
+label {
 
-    }
+  display: block;
 
-  </style>
+  margin: 16px 0 7px;
+
+  font-weight: bold;
+
+}
+
+input, textarea {
+
+  width: 100%;
+
+  padding: 13px;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 8px;
+
+  font-size: 16px;
+
+}
+
+textarea {
+
+  min-height: 110px;
+
+}
+
+.submit, .cancel {
+
+  width: 100%;
+
+  margin-top: 18px;
+
+}
+
+.cancel {
+
+  background: #64748b;
+
+}
+
+#message {
+
+  display: none;
+
+  padding: 15px;
+
+  background: #e1f7e9;
+
+  color: #176b37;
+
+  border-radius: 10px;
+
+}
+
+footer {
+
+  text-align: center;
+
+  padding: 30px 15px;
+
+  color: #64748b;
+
+}
+
+</style>
 
 </head>
 
 <body>
 
-  <header>
+<header>
 
-    <h1>LIFELOOP</h1>
+  <h1>LIFELOOP</h1>
 
-    <p>CONNECT. HELP. GROW.</p>
+  <p>CONNECT. HELP. GROW.</p>
 
-  </header>
+</header>
 
-  <main>
+<main>
 
-    <h2>One connection can change a life.</h2>
+  <h2>One connection can change a life.</h2>
 
-    <p class="intro">
+  <p class="intro">
 
-      Welcome to LIFELOOP — a place where people
+    Welcome to LIFELOOP — where people connect,
 
-      connect, share skills, ask for help and
+    share skills, ask for help and support each other.
 
-      support each other.
+  </p>
 
-    </p>
+  <div class="card">
 
-    <div class="card">
+    <h2>Need help?</h2>
 
-      <h3>Need help?</h3>
+    <p>Connect with people who can help you.</p>
 
-      <p>Connect with people who can help you.</p>
+    <button onclick="showForm('helpForm')">Get Help</button>
 
-      <button onclick="alert('Coming soon!')">
+  </div>
 
-        Get Help
+  <div class="card">
 
-      </button>
+    <h2>Want to help someone?</h2>
 
-    </div>
+    <p>Share your skills and make a difference.</p>
 
-    <div class="card">
+    <button onclick="showForm('offerForm')">Help Someone</button>
 
-      <h3>Want to help someone?</h3>
+  </div>
 
-      <p>Share your skills and make a difference.</p>
+  <div class="form-box" id="helpForm">
 
-      <button onclick="alert('Coming soon!')">
+    <h2>Request Help</h2>
 
-        Help Someone
+    <form onsubmit="submitForm(event, 'help')">
 
-      </button>
+      <label>Your name</label>
 
-    </div>
+      <input type="text" name="name" required>
 
-  </main>
+      <label>What help do you need?</label>
 
-  <footer>
+      <textarea name="details" required></textarea>
 
-    © 2026 LIFELOOP. People helping people.
+      <label>Your location</label>
 
-  </footer>
+      <input type="text" name="location" required>
+
+      <label>Contact information</label>
+
+      <input type="text" name="contact" required>
+
+      <button class="submit" type="submit">Submit Request</button>
+
+    </form>
+
+    <button class="cancel" onclick="closeForms()">Cancel</button>
+
+  </div>
+
+  <div class="form-box" id="offerForm">
+
+    <h2>Offer Help</h2>
+
+    <form onsubmit="submitForm(event, 'offer')">
+
+      <label>Your name</label>
+
+      <input type="text" name="name" required>
+
+      <label>What can you offer?</label>
+
+      <textarea name="details" required></textarea>
+
+      <label>Your location</label>
+
+      <input type="text" name="location" required>
+
+      <label>Contact information</label>
+
+      <input type="text" name="contact" required>
+
+      <button class="submit" type="submit">Submit Offer</button>
+
+    </form>
+
+    <button class="cancel" onclick="closeForms()">Cancel</button>
+
+  </div>
+
+  <div id="message"></div>
+
+</main>
+
+<footer>
+
+  © 2026 LIFELOOP. People helping people.
+
+</footer>
+
+<script>
+
+function showForm(id) {
+
+  closeForms();
+
+  document.getElementById(id).style.display = "block";
+
+  document.getElementById("message").style.display = "none";
+
+  document.getElementById(id).scrollIntoView({
+
+    behavior: "smooth"
+
+  });
+
+}
+
+function closeForms() {
+
+  document.getElementById("helpForm").style.display = "none";
+
+  document.getElementById("offerForm").style.display = "none";
+
+}
+
+function submitForm(event, type) {
+
+  event.preventDefault();
+
+  const form = event.target;
+
+  const name = form.elements["name"].value;
+
+  const message = document.getElementById("message");
+
+  message.textContent = "Thank you, " + name +
+
+    "! Your " + (type === "help" ? "help request" : "help offer") +
+
+    " has been received in this demo. Shared storage is not connected yet.";
+
+  message.style.display = "block";
+
+  form.reset();
+
+  closeForms();
+
+  message.scrollIntoView({behavior: "smooth"});
+
+}
+
+</script>
 
 </body>
 
