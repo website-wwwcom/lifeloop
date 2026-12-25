@@ -8,7 +8,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>LIFELOOP</title>
+<title>LIFELOOP - Connect Help Grow</title>
 
 <style>
 
@@ -30,21 +30,21 @@ header {
 
   background: #14532D;
 
-  color: #FFFFFF;
+  color: white;
 
   text-align: center;
 
-  padding: 28px 15px;
+  padding: 32px 15px;
 
 }
 
 header h1 {
 
-  font-size: 34px;
+  margin: 0;
+
+  font-size: 35px;
 
   letter-spacing: 3px;
-
-  margin: 0;
 
 }
 
@@ -52,9 +52,9 @@ header p { color: #DCFCE7; }
 
 main {
 
-  max-width: 650px;
+  max-width: 750px;
 
-  margin: 35px auto;
+  margin: 30px auto;
 
   padding: 18px;
 
@@ -62,17 +62,23 @@ main {
 
 }
 
-.intro { color: #14532D; line-height: 1.7; }
+.intro {
+
+  color: #52745D;
+
+  line-height: 1.7;
+
+}
 
 .card, .form-box, .dashboard-box {
 
-  background: #DCFCE7;
+  background: white;
 
-  padding: 25px;
+  padding: 23px;
 
-  margin: 25px 0;
+  margin: 22px 0;
 
-  border-radius: 17px;
+  border-radius: 16px;
 
   box-shadow: 0 4px 18px #0000000d;
 
@@ -86,7 +92,7 @@ button {
 
   border: none;
 
-  padding: 14px 24px;
+  padding: 14px 22px;
 
   border-radius: 9px;
 
@@ -96,105 +102,141 @@ button {
 
 }
 
-.form-box { display: none; text-align: left; }
+button:disabled { opacity: .6; }
 
-.form-box h2 { text-align: center; }
+.form-box {
+
+  display: none;
+
+  text-align: left;
+
+}
 
 label {
 
   display: block;
 
-  margin: 16px 0 7px;
+  margin: 15px 0 7px;
 
   font-weight: bold;
 
 }
 
-input, textarea {
+input, textarea, select {
 
   width: 100%;
 
   padding: 13px;
 
-  border: 1px solid #cbd5e1;
+  border: 1px solid #bbd5c2;
 
   border-radius: 8px;
 
   font-size: 16px;
 
+  background: white;
+
 }
 
-textarea { min-height: 110px; }
+textarea { min-height: 100px; }
 
 .submit, .cancel {
 
   width: 100%;
 
-  margin-top: 18px;
+  margin-top: 17px;
 
 }
 
-.cancel { background: #52745D; }
+.cancel { background: #64748B; }
 
 #message {
 
   display: none;
 
+  background: #DCFCE7;
+
+  color: #14532D;
+
   padding: 15px;
-
-  background: #e1f7e9;
-
-  color: #176b37;
 
   border-radius: 10px;
 
-}
-
-#adminArea {
-
-  margin-top: 45px;
-
-  border-top: 1px solid #dbe3ee;
-
-  padding-top: 25px;
+  margin: 15px 0;
 
 }
 
-.record {
+.listing {
+
+  background: white;
 
   text-align: left;
 
-  background: #f4f7fb;
+  padding: 18px;
 
-  padding: 15px;
+  margin: 14px 0;
 
-  border-radius: 10px;
+  border-radius: 12px;
 
-  margin: 12px 0;
+  border-left: 5px solid #16A34A;
 
   overflow-wrap: anywhere;
 
 }
 
-.record p { margin: 8px 0; }
+.listing p { line-height: 1.5; }
 
-.small-button {
+.listing small { color: #64748B; }
 
-  padding: 9px 15px;
+.match {
 
-  font-size: 14px;
+  background: #DCFCE7;
+
+  border: 1px solid #86EFAC;
+
+  padding: 18px;
+
+  border-radius: 12px;
+
+  margin: 14px 0;
+
+  text-align: left;
 
 }
 
-.status { color: #64748b; }
+.record {
+
+  background: #F0FDF4;
+
+  padding: 15px;
+
+  margin: 12px 0;
+
+  border-radius: 10px;
+
+  text-align: left;
+
+  overflow-wrap: anywhere;
+
+}
+
+#adminArea {
+
+  margin-top: 40px;
+
+  border-top: 1px solid #bbd5c2;
+
+  padding-top: 25px;
+
+}
 
 footer {
 
   text-align: center;
 
-  padding: 30px 15px;
+  padding: 30px;
 
-  color: #64748b;
+  color: #52745D;
 
 }
 
@@ -214,111 +256,173 @@ footer {
 
 <main>
 
-  <h2>One connection can change a life.</h2>
+<h2>One connection can change a life.</h2>
 
-  <p class="intro">
+<p class="intro">
 
-    Welcome to LIFELOOP — where people connect,
+Welcome to LIFELOOP — where people connect, share skills,
 
-    share skills, ask for help and support each other.
+ask for help and support each other.
 
-  </p>
+</p>
 
-  <div class="card">
+<div class="card">
 
-    <h2>Need help?</h2>
+  <h2>Need Help?</h2>
 
-    <p>Connect with people who can help you.</p>
+  <p>Find people who can support you.</p>
 
-    <button onclick="showForm('helpForm')">Get Help</button>
+  <button onclick="showForm('helpForm')">Get Help</button>
 
-  </div>
+</div>
 
-  <div class="card">
+<div class="card">
 
-    <h2>Want to help someone?</h2>
+  <h2>Want to Help Someone?</h2>
 
-    <p>Share your skills and make a difference.</p>
+  <p>Share your skills and make a difference.</p>
 
-    <button onclick="showForm('offerForm')">Help Someone</button>
+  <button onclick="showForm('offerForm')">Help Someone</button>
 
-  </div>
+</div>
 
-  <div class="form-box" id="helpForm">
+<div class="form-box" id="helpForm">
 
-    <h2>Request Help</h2>
+  <h2>Request Help</h2>
 
-    <form id="helpSubmission">
+  <form id="helpSubmission">
 
-      <label>Your name</label>
+    <label>Your name</label>
 
-      <input type="text" name="name" maxlength="100" required>
+    <input name="name" maxlength="100" required>
 
-      <label>What help do you need?</label>
+    <label>Help category</label>
 
-      <textarea name="details" maxlength="2000" required></textarea>
+    <select name="category" required>
 
-      <label>Your location</label>
+      <option value="">Choose category</option>
 
-      <input type="text" name="location" maxlength="200" required>
+      <option>Education</option>
 
-      <label>Contact information</label>
+      <option>Technology</option>
 
-      <input type="text" name="contact" maxlength="100" required>
+      <option>Transport</option>
 
-      <button class="submit" type="submit">Submit Request</button>
+      <option>Healthcare Support</option>
 
-    </form>
+      <option>Food</option>
 
-    <button class="cancel" onclick="closeForms()">Cancel</button>
+      <option>Home Services</option>
 
-  </div>
+      <option>Other</option>
 
-  <div class="form-box" id="offerForm">
+    </select>
 
-    <h2>Offer Help</h2>
+    <label>What help do you need?</label>
 
-    <form id="offerSubmission">
+    <textarea name="details" maxlength="2000" required></textarea>
 
-      <label>Your name</label>
+    <label>Your location</label>
 
-      <input type="text" name="name" maxlength="100" required>
+    <input name="location" maxlength="200" required>
 
-      <label>What can you offer?</label>
+    <label>Contact information (private)</label>
 
-      <textarea name="details" maxlength="2000" required></textarea>
+    <input name="contact" maxlength="100" required>
 
-      <label>Your location</label>
+    <button class="submit" type="submit">Submit Request</button>
 
-      <input type="text" name="location" maxlength="200" required>
+  </form>
 
-      <label>Contact information</label>
+  <button class="cancel" onclick="closeForms()">Cancel</button>
 
-      <input type="text" name="contact" maxlength="100" required>
+</div>
 
-      <button class="submit" type="submit">Submit Offer</button>
+<div class="form-box" id="offerForm">
 
-    </form>
+  <h2>Offer Help</h2>
 
-    <button class="cancel" onclick="closeForms()">Cancel</button>
+  <form id="offerSubmission">
 
-  </div>
+    <label>Your name</label>
 
-  <div id="message"></div>
+    <input name="name" maxlength="100" required>
 
-  <section id="adminArea">
+    <label>Help category</label>
 
-    <h2>Admin Dashboard</h2>
+    <select name="category" required>
 
-    <p class="intro">Admin login is required to view submissions.</p>
+      <option value="">Choose category</option>
 
-    <div id="loginBox" class="dashboard-box">
+      <option>Education</option>
 
-      <h3>Admin Login</h3>
+      <option>Technology</option>
+
+      <option>Transport</option>
+
+      <option>Healthcare Support</option>
+
+      <option>Food</option>
+
+      <option>Home Services</option>
+
+      <option>Other</option>
+
+    </select>
+
+    <label>What help can you offer?</label>
+
+    <textarea name="details" maxlength="2000" required></textarea>
+
+    <label>Your location</label>
+
+    <input name="location" maxlength="200" required>
+
+    <label>Contact information (private)</label>
+
+    <input name="contact" maxlength="100" required>
+
+    <button class="submit" type="submit">Submit Offer</button>
+
+  </form>
+
+  <button class="cancel" onclick="closeForms()">Cancel</button>
+
+</div>
+
+<div id="message"></div>
+
+<h2>People Needing Help</h2>
+
+<p class="intro">Discover requests from your community.</p>
+
+<div id="publicRequests">Loading...</div>
+
+<h2>People Offering Help</h2>
+
+<p class="intro">Discover people ready to help.</p>
+
+<div id="publicOffers">Loading...</div>
+
+<h2>Possible Matches</h2>
+
+<p class="intro">Requests and offers with matching categories and locations.</p>
+
+<div id="matches">Loading...</div>
+
+<section id="adminArea">
+
+  <h2>Admin Dashboard</h2>
+
+  <details>
+
+    <summary>Admin Login</summary>
+
+    <div class="dashboard-box" id="loginBox">
 
       <form id="loginForm">
 
-        <label>Email</label>
+        <label>Admin email</label>
 
         <input type="email" id="adminEmail" required>
 
@@ -330,29 +434,31 @@ footer {
 
       </form>
 
-      <p id="loginMessage" class="status"></p>
+      <p id="loginMessage"></p>
 
     </div>
 
-    <div id="dashboard" class="dashboard-box" style="display:none">
+  </details>
 
-      <h3>Welcome, Admin!</h3>
+  <div class="dashboard-box" id="dashboard" style="display:none">
 
-      <button class="small-button" id="refreshButton">Refresh</button>
+    <h3>Welcome, Admin!</h3>
 
-      <button class="small-button cancel" id="logoutButton">Logout</button>
+    <button id="refreshButton">Refresh</button>
 
-      <h3>Help Requests</h3>
+    <button class="cancel" id="logoutButton">Logout</button>
 
-      <div id="requestsList">Loading...</div>
+    <h3>Private Help Requests</h3>
 
-      <h3>Help Offers</h3>
+    <div id="requestsList"></div>
 
-      <div id="offersList">Loading...</div>
+    <h3>Private Help Offers</h3>
 
-    </div>
+    <div id="offersList"></div>
 
-  </section>
+  </div>
+
+</section>
 
 </main>
 
@@ -388,21 +494,19 @@ import {
 
   collection,
 
-  addDoc,
+  doc,
+
+  writeBatch,
 
   serverTimestamp,
 
-  getDocs,
-
-  query,
-
-  orderBy
+  getDocs
 
 } from
 
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-// YOUR FIREBASE CONFIGURATION
+// FIREBASE CONFIGURATION
 
 const firebaseConfig = {
 
@@ -416,11 +520,13 @@ const firebaseConfig = {
 
   messagingSenderId: "818623814854",
 
-  appId: "1:818623814854:web:da5308f9a17824342b8bc7",
+  appId: "1:818623814854:web:6db7140c496901ed2b8bc7",
 
-  measurementId: "G-N6PDR3QWYF"
+  measurementId: "G-C4R2P8SWZ9"
 
 };
+
+const ADMIN_UID = "mpwNsjxKougrMbNIdz1ImQrb5vq1";
 
 const app = initializeApp(firebaseConfig);
 
@@ -428,9 +534,9 @@ const auth = getAuth(app);
 
 const db = getFirestore(app);
 
-const $ = (id) => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-function showForm(id) {
+window.showForm = function(id) {
 
   closeForms();
 
@@ -438,23 +544,27 @@ function showForm(id) {
 
   $("message").style.display = "none";
 
-  $(id).scrollIntoView({ behavior: "smooth" });
+  $(id).scrollIntoView({behavior:"smooth"});
 
-}
+};
 
-function closeForms() {
+window.closeForms = function() {
 
   $("helpForm").style.display = "none";
 
   $("offerForm").style.display = "none";
 
+};
+
+function normalize(value) {
+
+  return value.trim().toLowerCase().replace(/\s+/g, " ");
+
 }
 
-window.showForm = showForm;
+// SUBMIT FORMS
 
-window.closeForms = closeForms;
-
-async function saveSubmission(form, collectionName, type) {
+async function saveSubmission(form, privateCollection, publicCollection, type) {
 
   const button = form.querySelector('button[type="submit"]');
 
@@ -466,19 +576,51 @@ async function saveSubmission(form, collectionName, type) {
 
     name: form.elements.name.value.trim(),
 
+    category: form.elements.category.value,
+
     details: form.elements.details.value.trim(),
 
     location: form.elements.location.value.trim(),
 
-    contact: form.elements.contact.value.trim(),
-
-    createdAt: serverTimestamp()
+    contact: form.elements.contact.value.trim()
 
   };
 
   try {
 
-    await addDoc(collection(db, collectionName), data);
+    const batch = writeBatch(db);
+
+    const privateRef = doc(collection(db, privateCollection));
+
+    const publicRef = doc(collection(db, publicCollection));
+
+    // PRIVATE INFORMATION
+
+    batch.set(privateRef, {
+
+      ...data,
+
+      createdAt: serverTimestamp()
+
+    });
+
+    // PUBLIC INFORMATION - NO CONTACT DETAILS
+
+    batch.set(publicRef, {
+
+      name: data.name,
+
+      category: data.category,
+
+      details: data.details,
+
+      location: data.location,
+
+      createdAt: serverTimestamp()
+
+    });
+
+    await batch.commit();
 
     $("message").textContent =
 
@@ -490,7 +632,9 @@ async function saveSubmission(form, collectionName, type) {
 
     closeForms();
 
-    $("message").scrollIntoView({ behavior: "smooth" });
+    await loadPublicListings();
+
+    $("message").scrollIntoView({behavior:"smooth"});
 
   } catch (error) {
 
@@ -514,23 +658,251 @@ async function saveSubmission(form, collectionName, type) {
 
 }
 
-$("helpSubmission").addEventListener("submit", (event) => {
+$("helpSubmission").addEventListener("submit", event => {
 
   event.preventDefault();
 
-  saveSubmission(event.target, "help_requests", "help request");
+  saveSubmission(
+
+    event.target,
+
+    "help_requests",
+
+    "public_requests",
+
+    "help request"
+
+  );
 
 });
 
-$("offerSubmission").addEventListener("submit", (event) => {
+$("offerSubmission").addEventListener("submit", event => {
 
   event.preventDefault();
 
-  saveSubmission(event.target, "help_offers", "help offer");
+  saveSubmission(
+
+    event.target,
+
+    "help_offers",
+
+    "public_offers",
+
+    "help offer"
+
+  );
 
 });
 
-$("loginForm").addEventListener("submit", async (event) => {
+// PUBLIC LISTINGS
+
+let requests = [];
+
+let offers = [];
+
+function createListing(item, type) {
+
+  const div = document.createElement("div");
+
+  div.className = "listing";
+
+  const heading = document.createElement("h3");
+
+  heading.textContent = item.name;
+
+  const category = document.createElement("p");
+
+  category.textContent = "Category: " + item.category;
+
+  const details = document.createElement("p");
+
+  details.textContent = item.details;
+
+  const location = document.createElement("p");
+
+  location.textContent = "Location: " + item.location;
+
+  const label = document.createElement("small");
+
+  label.textContent = type;
+
+  div.append(heading, category, details, location, label);
+
+  return div;
+
+}
+
+async function loadPublicListings() {
+
+  $("publicRequests").textContent = "Loading...";
+
+  $("publicOffers").textContent = "Loading...";
+
+  $("matches").textContent = "Loading...";
+
+  try {
+
+    const [requestSnapshot, offerSnapshot] = await Promise.all([
+
+      getDocs(collection(db, "public_requests")),
+
+      getDocs(collection(db, "public_offers"))
+
+    ]);
+
+    requests = requestSnapshot.docs.map(d => ({
+
+      id: d.id,
+
+      ...d.data()
+
+    }));
+
+    offers = offerSnapshot.docs.map(d => ({
+
+      id: d.id,
+
+      ...d.data()
+
+    }));
+
+    $("publicRequests").replaceChildren();
+
+    $("publicOffers").replaceChildren();
+
+    if (!requests.length) {
+
+      $("publicRequests").textContent = "No requests yet.";
+
+    }
+
+    if (!offers.length) {
+
+      $("publicOffers").textContent = "No offers yet.";
+
+    }
+
+    requests.forEach(item => {
+
+      $("publicRequests").appendChild(
+
+        createListing(item, "Looking for help")
+
+      );
+
+    });
+
+    offers.forEach(item => {
+
+      $("publicOffers").appendChild(
+
+        createListing(item, "Offering help")
+
+      );
+
+    });
+
+    showMatches();
+
+  } catch (error) {
+
+    console.error(error);
+
+    $("publicRequests").textContent =
+
+      "Could not load requests.";
+
+    $("publicOffers").textContent =
+
+      "Could not load offers.";
+
+    $("matches").textContent =
+
+      "Could not load matches. Check Firebase rules.";
+
+  }
+
+}
+
+// MATCHING SYSTEM
+
+function showMatches() {
+
+  const container = $("matches");
+
+  container.replaceChildren();
+
+  let count = 0;
+
+  requests.forEach(request => {
+
+    offers.forEach(offer => {
+
+      const sameCategory =
+
+        normalize(request.category) === normalize(offer.category);
+
+      const sameLocation =
+
+        normalize(request.location) === normalize(offer.location);
+
+      if (sameCategory && sameLocation) {
+
+        count++;
+
+        const box = document.createElement("div");
+
+        box.className = "match";
+
+        const title = document.createElement("h3");
+
+        title.textContent = "Possible Match Found!";
+
+        const requestText = document.createElement("p");
+
+        requestText.textContent =
+
+          request.name + " needs help with " + request.category;
+
+        const offerText = document.createElement("p");
+
+        offerText.textContent =
+
+          offer.name + " can help with " + offer.category;
+
+        const location = document.createElement("p");
+
+        location.textContent = "Location: " + request.location;
+
+        const privacy = document.createElement("small");
+
+        privacy.textContent =
+
+          "Contact details are private. Please contact LIFELOOP admin to arrange a safe connection.";
+
+        box.append(title, requestText, offerText, location, privacy);
+
+        container.appendChild(box);
+
+      }
+
+    });
+
+  });
+
+  if (!count) {
+
+    container.textContent =
+
+      "No matching requests and offers yet. Check again later.";
+
+  }
+
+}
+
+// ADMIN LOGIN
+
+$("loginForm").addEventListener("submit", async event => {
 
   event.preventDefault();
 
@@ -538,7 +910,7 @@ $("loginForm").addEventListener("submit", async (event) => {
 
   try {
 
-    await signInWithEmailAndPassword(
+    const result = await signInWithEmailAndPassword(
 
       auth,
 
@@ -548,7 +920,19 @@ $("loginForm").addEventListener("submit", async (event) => {
 
     );
 
-    $("loginPassword").value = "";
+    if (result.user.uid !== ADMIN_UID) {
+
+      await signOut(auth);
+
+      $("loginMessage").textContent =
+
+        "This account is not authorized as LIFELOOP admin.";
+
+      return;
+
+    }
+
+    $("adminPassword").value = "";
 
   } catch (error) {
 
@@ -562,13 +946,15 @@ $("loginForm").addEventListener("submit", async (event) => {
 
 });
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, user => {
 
-  $("loginBox").style.display = user ? "none" : "block";
+  const isAdmin = user && user.uid === ADMIN_UID;
 
-  $("dashboard").style.display = user ? "block" : "none";
+  $("loginBox").style.display = isAdmin ? "none" : "block";
 
-  if (user) {
+  $("dashboard").style.display = isAdmin ? "block" : "none";
+
+  if (isAdmin) {
 
     loadDashboard();
 
@@ -576,15 +962,7 @@ onAuthStateChanged(auth, (user) => {
 
 });
 
-function safe(value) {
-
-  const element = document.createElement("div");
-
-  element.textContent = value || "";
-
-  return element.innerHTML;
-
-}
+// PRIVATE ADMIN DASHBOARD
 
 async function displayRecords(collectionName, elementId) {
 
@@ -594,15 +972,11 @@ async function displayRecords(collectionName, elementId) {
 
   try {
 
-    const recordsQuery = query(
+    const snapshot = await getDocs(
 
-      collection(db, collectionName),
-
-      orderBy("createdAt", "desc")
+      collection(db, collectionName)
 
     );
-
-    const snapshot = await getDocs(recordsQuery);
 
     list.replaceChildren();
 
@@ -614,33 +988,47 @@ async function displayRecords(collectionName, elementId) {
 
     }
 
-    snapshot.forEach((doc) => {
+    snapshot.forEach(documentSnapshot => {
 
-      const data = doc.data();
+      const data = documentSnapshot.data();
 
       const record = document.createElement("div");
 
       record.className = "record";
 
-      const date = data.createdAt?.toDate
+      const fields = [
 
-        ? data.createdAt.toDate().toLocaleString()
+        ["Name", data.name],
 
-        : "Date unavailable";
+        ["Category", data.category],
 
-      record.innerHTML = `
+        ["Details", data.details],
 
-        <p><strong>Name:</strong> ${safe(data.name)}</p>
+        ["Location", data.location],
 
-        <p><strong>Details:</strong> ${safe(data.details)}</p>
+        ["Contact", data.contact],
 
-        <p><strong>Location:</strong> ${safe(data.location)}</p>
+        ["Submitted", data.createdAt?.toDate
 
-        <p><strong>Contact:</strong> ${safe(data.contact)}</p>
+          ? data.createdAt.toDate().toLocaleString()
 
-        <p><strong>Submitted:</strong> ${safe(date)}</p>
+          : "Date unavailable"]
 
-      `;
+      ];
+
+      fields.forEach(([label, value]) => {
+
+        const p = document.createElement("p");
+
+        const strong = document.createElement("strong");
+
+        strong.textContent = label + ": ";
+
+        p.append(strong, document.createTextNode(value || ""));
+
+        record.appendChild(p);
+
+      });
 
       list.appendChild(record);
 
@@ -652,7 +1040,7 @@ async function displayRecords(collectionName, elementId) {
 
     list.textContent =
 
-      "Could not load submissions. Check your Firestore rules and connection.";
+      "Could not load records. Check Firestore rules.";
 
   }
 
@@ -677,6 +1065,8 @@ $("logoutButton").addEventListener("click", async () => {
   await signOut(auth);
 
 });
+
+loadPublicListings();
 
 </script>
 
