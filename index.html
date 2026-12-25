@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 
 <html lang="en">
@@ -14,11 +12,7 @@
 
 <style>
 
-* {
-
-  box-sizing: border-box;
-
-}
+* { box-sizing: border-box; }
 
 body {
 
@@ -54,11 +48,7 @@ header h1 {
 
 }
 
-header p {
-
-  color: #c8d8ec;
-
-}
+header p { color: #c8d8ec; }
 
 main {
 
@@ -72,15 +62,9 @@ main {
 
 }
 
-.intro {
+.intro { color: #64748b; line-height: 1.7; }
 
-  color: #64748b;
-
-  line-height: 1.7;
-
-}
-
-.card, .form-box {
+.card, .form-box, .dashboard-box {
 
   background: white;
 
@@ -112,19 +96,9 @@ button {
 
 }
 
-.form-box {
+.form-box { display: none; text-align: left; }
 
-  display: none;
-
-  text-align: left;
-
-}
-
-.form-box h2 {
-
-  text-align: center;
-
-}
+.form-box h2 { text-align: center; }
 
 label {
 
@@ -150,11 +124,7 @@ input, textarea {
 
 }
 
-textarea {
-
-  min-height: 110px;
-
-}
+textarea { min-height: 110px; }
 
 .submit, .cancel {
 
@@ -164,11 +134,7 @@ textarea {
 
 }
 
-.cancel {
-
-  background: #64748b;
-
-}
+.cancel { background: #64748b; }
 
 #message {
 
@@ -183,6 +149,44 @@ textarea {
   border-radius: 10px;
 
 }
+
+#adminArea {
+
+  margin-top: 45px;
+
+  border-top: 1px solid #dbe3ee;
+
+  padding-top: 25px;
+
+}
+
+.record {
+
+  text-align: left;
+
+  background: #f4f7fb;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  margin: 12px 0;
+
+  overflow-wrap: anywhere;
+
+}
+
+.record p { margin: 8px 0; }
+
+.small-button {
+
+  padding: 9px 15px;
+
+  font-size: 14px;
+
+}
+
+.status { color: #64748b; }
 
 footer {
 
@@ -244,23 +248,23 @@ footer {
 
     <h2>Request Help</h2>
 
-    <form onsubmit="submitForm(event, 'help')">
+    <form id="helpSubmission">
 
       <label>Your name</label>
 
-      <input type="text" name="name" required>
+      <input type="text" name="name" maxlength="100" required>
 
       <label>What help do you need?</label>
 
-      <textarea name="details" required></textarea>
+      <textarea name="details" maxlength="2000" required></textarea>
 
       <label>Your location</label>
 
-      <input type="text" name="location" required>
+      <input type="text" name="location" maxlength="200" required>
 
       <label>Contact information</label>
 
-      <input type="text" name="contact" required>
+      <input type="text" name="contact" maxlength="100" required>
 
       <button class="submit" type="submit">Submit Request</button>
 
@@ -274,23 +278,23 @@ footer {
 
     <h2>Offer Help</h2>
 
-    <form onsubmit="submitForm(event, 'offer')">
+    <form id="offerSubmission">
 
       <label>Your name</label>
 
-      <input type="text" name="name" required>
+      <input type="text" name="name" maxlength="100" required>
 
       <label>What can you offer?</label>
 
-      <textarea name="details" required></textarea>
+      <textarea name="details" maxlength="2000" required></textarea>
 
       <label>Your location</label>
 
-      <input type="text" name="location" required>
+      <input type="text" name="location" maxlength="200" required>
 
       <label>Contact information</label>
 
-      <input type="text" name="contact" required>
+      <input type="text" name="contact" maxlength="100" required>
 
       <button class="submit" type="submit">Submit Offer</button>
 
@@ -302,6 +306,54 @@ footer {
 
   <div id="message"></div>
 
+  <section id="adminArea">
+
+    <h2>Admin Dashboard</h2>
+
+    <p class="intro">Admin login is required to view submissions.</p>
+
+    <div id="loginBox" class="dashboard-box">
+
+      <h3>Admin Login</h3>
+
+      <form id="loginForm">
+
+        <label>Email</label>
+
+        <input type="email" id="adminEmail" required>
+
+        <label>Password</label>
+
+        <input type="password" id="adminPassword" required>
+
+        <button class="submit" type="submit">Login</button>
+
+      </form>
+
+      <p id="loginMessage" class="status"></p>
+
+    </div>
+
+    <div id="dashboard" class="dashboard-box" style="display:none">
+
+      <h3>Welcome, Admin!</h3>
+
+      <button class="small-button" id="refreshButton">Refresh</button>
+
+      <button class="small-button cancel" id="logoutButton">Logout</button>
+
+      <h3>Help Requests</h3>
+
+      <div id="requestsList">Loading...</div>
+
+      <h3>Help Offers</h3>
+
+      <div id="offersList">Loading...</div>
+
+    </div>
+
+  </section>
+
 </main>
 
 <footer>
@@ -310,57 +362,321 @@ footer {
 
 </footer>
 
-<script>
+<script type="module">
+
+import { initializeApp } from
+
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+
+  getAuth,
+
+  signInWithEmailAndPassword,
+
+  onAuthStateChanged,
+
+  signOut
+
+} from
+
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+
+  getFirestore,
+
+  collection,
+
+  addDoc,
+
+  serverTimestamp,
+
+  getDocs,
+
+  query,
+
+  orderBy
+
+} from
+
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+// YOUR FIREBASE CONFIGURATION
+
+const firebaseConfig = {
+
+  apiKey: "AIzaSyCZ3sKpUMFsqUW8nTw7Kbf8T6sh82f19G4",
+
+  authDomain: "lifeloop-1bbfb.firebaseapp.com",
+
+  projectId: "lifeloop-1bbfb",
+
+  storageBucket: "lifeloop-1bbfb.firebasestorage.app",
+
+  messagingSenderId: "818623814854",
+
+  appId: "1:818623814854:web:da5308f9a17824342b8bc7",
+
+  measurementId: "G-N6PDR3QWYF"
+
+};
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+const $ = (id) => document.getElementById(id);
 
 function showForm(id) {
 
   closeForms();
 
-  document.getElementById(id).style.display = "block";
+  $(id).style.display = "block";
 
-  document.getElementById("message").style.display = "none";
+  $("message").style.display = "none";
 
-  document.getElementById(id).scrollIntoView({
-
-    behavior: "smooth"
-
-  });
+  $(id).scrollIntoView({ behavior: "smooth" });
 
 }
 
 function closeForms() {
 
-  document.getElementById("helpForm").style.display = "none";
+  $("helpForm").style.display = "none";
 
-  document.getElementById("offerForm").style.display = "none";
+  $("offerForm").style.display = "none";
 
 }
 
-function submitForm(event, type) {
+window.showForm = showForm;
+
+window.closeForms = closeForms;
+
+async function saveSubmission(form, collectionName, type) {
+
+  const button = form.querySelector('button[type="submit"]');
+
+  button.disabled = true;
+
+  button.textContent = "Submitting...";
+
+  const data = {
+
+    name: form.elements.name.value.trim(),
+
+    details: form.elements.details.value.trim(),
+
+    location: form.elements.location.value.trim(),
+
+    contact: form.elements.contact.value.trim(),
+
+    createdAt: serverTimestamp()
+
+  };
+
+  try {
+
+    await addDoc(collection(db, collectionName), data);
+
+    $("message").textContent =
+
+      "Thank you! Your " + type + " was submitted successfully.";
+
+    $("message").style.display = "block";
+
+    form.reset();
+
+    closeForms();
+
+    $("message").scrollIntoView({ behavior: "smooth" });
+
+  } catch (error) {
+
+    console.error(error);
+
+    $("message").textContent =
+
+      "Submission failed. Please try again later.";
+
+    $("message").style.display = "block";
+
+  } finally {
+
+    button.disabled = false;
+
+    button.textContent =
+
+      type === "help request" ? "Submit Request" : "Submit Offer";
+
+  }
+
+}
+
+$("helpSubmission").addEventListener("submit", (event) => {
 
   event.preventDefault();
 
-  const form = event.target;
+  saveSubmission(event.target, "help_requests", "help request");
 
-  const name = form.elements["name"].value;
+});
 
-  const message = document.getElementById("message");
+$("offerSubmission").addEventListener("submit", (event) => {
 
-  message.textContent = "Thank you, " + name +
+  event.preventDefault();
 
-    "! Your " + (type === "help" ? "help request" : "help offer") +
+  saveSubmission(event.target, "help_offers", "help offer");
 
-    " has been received in this demo. Shared storage is not connected yet.";
+});
 
-  message.style.display = "block";
+$("loginForm").addEventListener("submit", async (event) => {
 
-  form.reset();
+  event.preventDefault();
 
-  closeForms();
+  $("loginMessage").textContent = "Logging in...";
 
-  message.scrollIntoView({behavior: "smooth"});
+  try {
+
+    await signInWithEmailAndPassword(
+
+      auth,
+
+      $("adminEmail").value.trim(),
+
+      $("adminPassword").value
+
+    );
+
+    $("loginPassword").value = "";
+
+  } catch (error) {
+
+    console.error(error);
+
+    $("loginMessage").textContent =
+
+      "Login failed. Check your email and password.";
+
+  }
+
+});
+
+onAuthStateChanged(auth, (user) => {
+
+  $("loginBox").style.display = user ? "none" : "block";
+
+  $("dashboard").style.display = user ? "block" : "none";
+
+  if (user) {
+
+    loadDashboard();
+
+  }
+
+});
+
+function safe(value) {
+
+  const element = document.createElement("div");
+
+  element.textContent = value || "";
+
+  return element.innerHTML;
 
 }
+
+async function displayRecords(collectionName, elementId) {
+
+  const list = $(elementId);
+
+  list.textContent = "Loading...";
+
+  try {
+
+    const recordsQuery = query(
+
+      collection(db, collectionName),
+
+      orderBy("createdAt", "desc")
+
+    );
+
+    const snapshot = await getDocs(recordsQuery);
+
+    list.replaceChildren();
+
+    if (snapshot.empty) {
+
+      list.textContent = "No submissions yet.";
+
+      return;
+
+    }
+
+    snapshot.forEach((doc) => {
+
+      const data = doc.data();
+
+      const record = document.createElement("div");
+
+      record.className = "record";
+
+      const date = data.createdAt?.toDate
+
+        ? data.createdAt.toDate().toLocaleString()
+
+        : "Date unavailable";
+
+      record.innerHTML = `
+
+        <p><strong>Name:</strong> ${safe(data.name)}</p>
+
+        <p><strong>Details:</strong> ${safe(data.details)}</p>
+
+        <p><strong>Location:</strong> ${safe(data.location)}</p>
+
+        <p><strong>Contact:</strong> ${safe(data.contact)}</p>
+
+        <p><strong>Submitted:</strong> ${safe(date)}</p>
+
+      `;
+
+      list.appendChild(record);
+
+    });
+
+  } catch (error) {
+
+    console.error(error);
+
+    list.textContent =
+
+      "Could not load submissions. Check your Firestore rules and connection.";
+
+  }
+
+}
+
+async function loadDashboard() {
+
+  await Promise.all([
+
+    displayRecords("help_requests", "requestsList"),
+
+    displayRecords("help_offers", "offersList")
+
+  ]);
+
+}
+
+$("refreshButton").addEventListener("click", loadDashboard);
+
+$("logoutButton").addEventListener("click", async () => {
+
+  await signOut(auth);
+
+});
 
 </script>
 
