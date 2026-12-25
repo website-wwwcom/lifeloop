@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>LIFELOOP</title>
+
+  <style>
+
+    * {
+
+      box-sizing: border-box;
+
+    }
+
+    body {
+
+      margin: 0;
+
+      font-family: Arial, sans-serif;
+
+      background: #f5f7fa;
+
+      color: #172033;
+
+    }
+
+    header {
+
+      background: #142b49;
+
+      color: white;
+
+      padding: 25px 15px;
+
+      text-align: center;
+
+    }
+
+    header h1 {
+
+      margin: 0;
+
+      font-size: 34px;
+
+      letter-spacing: 3px;
+
+    }
+
+    header p {
+
+      color: #c8d8ec;
+
+      margin-bottom: 0;
+
+    }
+
+    main {
+
+      max-width: 650px;
+
+      margin: 45px auto;
+
+      padding: 20px;
+
+      text-align: center;
+
+    }
+
+    h2 {
+
+      font-size: 32px;
+
+    }
+
+    .intro {
+
+      color: #64748b;
+
+      line-height: 1.7;
+
+    }
+
+    .card {
+
+      background: white;
+
+      padding: 25px;
+
+      margin-top: 25px;
+
+      border-radius: 16px;
+
+      box-shadow: 0 4px 18px #0000000d;
+
+    }
+
+    button {
+
+      background: #176bce;
+
+      color: white;
+
+      border: none;
+
+      padding: 14px 25px;
+
+      border-radius: 9px;
+
+      font-size: 16px;
+
+      cursor: pointer;
+
+    }
+
+    footer {
+
+      text-align: center;
+
+      padding: 25px;
+
+      color: #64748b;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <h1>LIFELOOP</h1>
+
+    <p>CONNECT. HELP. GROW.</p>
+
+  </header>
+
+  <main>
+
+    <h2>One connection can change a life.</h2>
+
+    <p class="intro">
+
+      Welcome to LIFELOOP — a place where people
+
+      connect, share skills, ask for help and
+
+      support each other.
+
+    </p>
+
+    <div class="card">
+
+      <h3>Need help?</h3>
+
+      <p>Connect with people who can help you.</p>
+
+      <button onclick="alert('Coming soon!')">
+
+        Get Help
+
+      </button>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Want to help someone?</h3>
+
+      <p>Share your skills and make a difference.</p>
+
+      <button onclick="alert('Coming soon!')">
+
+        Help Someone
+
+      </button>
+
+    </div>
+
+  </main>
+
+  <footer>
+
+    © 2026 LIFELOOP. People helping people.
+
+  </footer>
+
+</body>
+
+</html>
