@@ -60,40 +60,32 @@ body {
 
 }
 
-.logo-circle {
-
-  width: 125px;
-
-  height: 125px;
-
-  border: 3px solid #4ade80;
-
-  border-radius: 50%;
-
+.hands {
+  width: 200px;
+  height: 120px;
   display: flex;
-
   align-items: center;
-
   justify-content: center;
-
-  box-shadow: 0 0 25px #22c55e,
-
-              0 0 65px #16a34a;
-
-  animation: logoZoom 2s ease forwards,
-
-             glow 1.5s infinite alternate;
-
 }
 
-.logo-circle span {
+.hand {
+  font-size: 90px;
+  filter: drop-shadow(0 0 15px #4ade80);
+  animation: handshake 2s ease forwards;
+}
 
-  font-size: 65px;
-
-  color: #4ade80;
-
-  font-weight: bold;
-
+@keyframes handshake {
+  0% {
+    transform: scale(0.2) rotate(-30deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .intro-title {
@@ -158,20 +150,32 @@ body {
 
 }
 
-@keyframes logoZoom {
-
-  from { transform: scale(0); }
-
-  to { transform: scale(1); }
-
+.hands {
+  width: 200px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-@keyframes glow {
+.hand {
+  font-size: 90px;
+  filter: drop-shadow(0 0 15px #4ade80);
+  animation: handshake 2s ease forwards;
+}
 
-  from { box-shadow: 0 0 15px #22c55e; }
-
-  to { box-shadow: 0 0 60px #4ade80; }
-
+@keyframes handshake {
+  0% {
+    transform: scale(0.2) rotate(-30deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 @keyframes appear {
@@ -497,19 +501,13 @@ footer {
 <!-- OPENING ANIMATION -->
 
 <div id="intro">
-
-  <div class="logo-circle">
-
-    <span>L</span>
-
+  <div class="hands">
+    <div class="hand left-hand">🤝</div>
   </div>
 
-  <div class="intro-title">LIFELOOP</div>
-
-  <div class="intro-sub">CONNECT • HELP • GROW</div>
-
+  <h1 class="intro-title">LIFELOOP</h1>
+  <p class="intro-sub">CONNECT • HELP • GROW</p>
   <div class="loader"></div>
-
 </div>
 
 <!-- HEADER -->
