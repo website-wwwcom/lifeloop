@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 
 <html lang="en">
@@ -12,221 +14,437 @@
 
 <style>
 
-* { box-sizing: border-box; }
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+}
 
 body {
 
-  margin: 0;
-
   font-family: Arial, sans-serif;
 
-  background: #F0FDF4;
+  background: #f0fdf4;
 
-  color: #17231C;
+  color: #153c29;
 
-}
-
-header {
-
-  background: #14532D;
-
-  color: white;
-
-  text-align: center;
-
-  padding: 32px 15px;
+  overflow-x: hidden;
 
 }
 
-header h1 {
+/* INTRO ANIMATION */
 
-  margin: 0;
+#intro {
 
-  font-size: 35px;
+  position: fixed;
 
-  letter-spacing: 3px;
+  inset: 0;
 
-}
+  background: radial-gradient(circle, #14532d, #052e16, #02190c);
 
-header p { color: #DCFCE7; }
+  display: flex;
 
-main {
+  align-items: center;
 
-  max-width: 750px;
+  justify-content: center;
 
-  margin: 30px auto;
+  flex-direction: column;
 
-  padding: 18px;
+  z-index: 9999;
 
-  text-align: center;
-
-}
-
-.intro {
-
-  color: #52745D;
-
-  line-height: 1.7;
+  animation: introExit 1s ease 4s forwards;
 
 }
 
-.card, .form-box, .dashboard-box {
+.logo-circle {
 
-  background: white;
+  width: 125px;
 
-  padding: 23px;
+  height: 125px;
 
-  margin: 22px 0;
+  border: 3px solid #4ade80;
 
-  border-radius: 16px;
+  border-radius: 50%;
 
-  box-shadow: 0 4px 18px #0000000d;
+  display: flex;
 
-}
+  align-items: center;
 
-button {
+  justify-content: center;
 
-  background: #16A34A;
+  box-shadow: 0 0 25px #22c55e,
 
-  color: white;
+              0 0 65px #16a34a;
 
-  border: none;
+  animation: logoZoom 2s ease forwards,
 
-  padding: 14px 22px;
-
-  border-radius: 9px;
-
-  font-size: 16px;
-
-  cursor: pointer;
+             glow 1.5s infinite alternate;
 
 }
 
-button:disabled { opacity: .6; }
+.logo-circle span {
 
-.form-box {
+  font-size: 65px;
 
-  display: none;
-
-  text-align: left;
-
-}
-
-label {
-
-  display: block;
-
-  margin: 15px 0 7px;
+  color: #4ade80;
 
   font-weight: bold;
 
 }
 
-input, textarea, select {
+.intro-title {
 
-  width: 100%;
+  color: white;
 
-  padding: 13px;
+  font-size: 37px;
 
-  border: 1px solid #bbd5c2;
+  letter-spacing: 7px;
 
-  border-radius: 8px;
+  margin-top: 30px;
 
-  font-size: 16px;
+  opacity: 0;
 
-  background: white;
-
-}
-
-textarea { min-height: 100px; }
-
-.submit, .cancel {
-
-  width: 100%;
-
-  margin-top: 17px;
+  animation: appear 1s ease 1s forwards;
 
 }
 
-.cancel { background: #64748B; }
+.intro-sub {
 
-#message {
+  color: #86efac;
 
-  display: none;
+  letter-spacing: 5px;
 
-  background: #DCFCE7;
+  font-size: 12px;
 
-  color: #14532D;
+  margin-top: 15px;
 
-  padding: 15px;
+  opacity: 0;
 
-  border-radius: 10px;
-
-  margin: 15px 0;
+  animation: appear 1s ease 2s forwards;
 
 }
 
-.listing {
+.loader {
 
-  background: white;
+  width: 130px;
 
-  text-align: left;
+  height: 3px;
 
-  padding: 18px;
-
-  margin: 14px 0;
-
-  border-radius: 12px;
-
-  border-left: 5px solid #16A34A;
-
-  overflow-wrap: anywhere;
-
-}
-
-.listing p { line-height: 1.5; }
-
-.listing small { color: #64748B; }
-
-.match {
-
-  background: #DCFCE7;
-
-  border: 1px solid #86EFAC;
-
-  padding: 18px;
-
-  border-radius: 12px;
-
-  margin: 14px 0;
-
-  text-align: left;
-
-}
-
-.record {
-
-  background: #F0FDF4;
-
-  padding: 15px;
-
-  margin: 12px 0;
-
-  border-radius: 10px;
-
-  text-align: left;
-
-  overflow-wrap: anywhere;
-
-}
-
-#adminArea {
+  background: #14532d;
 
   margin-top: 40px;
 
-  border-top: 1px solid #bbd5c2;
+  overflow: hidden;
 
-  padding-top: 25px;
+}
+
+.loader::after {
+
+  content: "";
+
+  display: block;
+
+  height: 100%;
+
+  width: 0;
+
+  background: #4ade80;
+
+  animation: loading 2s ease 1.5s forwards;
+
+}
+
+@keyframes logoZoom {
+
+  from { transform: scale(0); }
+
+  to { transform: scale(1); }
+
+}
+
+@keyframes glow {
+
+  from { box-shadow: 0 0 15px #22c55e; }
+
+  to { box-shadow: 0 0 60px #4ade80; }
+
+}
+
+@keyframes appear {
+
+  to { opacity: 1; }
+
+}
+
+@keyframes loading {
+
+  to { width: 100%; }
+
+}
+
+@keyframes introExit {
+
+  to {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+  }
+
+}
+
+/* WEBSITE */
+
+header {
+
+  padding: 20px 7%;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  background: white;
+
+  box-shadow: 0 3px 15px #00000010;
+
+}
+
+.brand {
+
+  font-size: 25px;
+
+  font-weight: 900;
+
+  color: #15803d;
+
+}
+
+nav a {
+
+  text-decoration: none;
+
+  color: #153c29;
+
+  margin-left: 20px;
+
+  font-size: 14px;
+
+  font-weight: bold;
+
+}
+
+.hero {
+
+  min-height: 85vh;
+
+  padding: 100px 8%;
+
+  display: flex;
+
+  align-items: center;
+
+  background: linear-gradient(135deg,#dcfce7,#f0fdf4);
+
+}
+
+.hero-content {
+
+  max-width: 650px;
+
+  animation: slideUp 1s ease;
+
+}
+
+.hero h1 {
+
+  font-size: clamp(42px, 8vw, 75px);
+
+  line-height: 1.1;
+
+}
+
+.hero h1 span {
+
+  color: #16a34a;
+
+}
+
+.hero p {
+
+  color: #47735a;
+
+  font-size: 18px;
+
+  line-height: 1.7;
+
+  margin: 25px 0;
+
+}
+
+@keyframes slideUp {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(50px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+.btn {
+
+  display: inline-block;
+
+  padding: 15px 27px;
+
+  border-radius: 12px;
+
+  background: #16a34a;
+
+  color: white;
+
+  text-decoration: none;
+
+  font-weight: bold;
+
+  margin: 5px;
+
+  transition: .3s;
+
+  border: none;
+
+  cursor: pointer;
+
+}
+
+.btn:hover {
+
+  background: #166534;
+
+  transform: translateY(-4px);
+
+}
+
+.btn-light {
+
+  background: white;
+
+  color: #15803d;
+
+  border: 1px solid #86efac;
+
+}
+
+section {
+
+  padding: 75px 8%;
+
+}
+
+.section-title {
+
+  text-align: center;
+
+  font-size: 35px;
+
+  margin-bottom: 40px;
+
+}
+
+.cards {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+
+  gap: 22px;
+
+}
+
+.card {
+
+  background: white;
+
+  padding: 35px 25px;
+
+  border-radius: 20px;
+
+  text-align: center;
+
+  box-shadow: 0 8px 30px #14532d10;
+
+  transition: .3s;
+
+}
+
+.card:hover {
+
+  transform: translateY(-10px);
+
+  box-shadow: 0 15px 30px #14532d20;
+
+}
+
+.card .emoji {
+
+  font-size: 45px;
+
+  margin-bottom: 18px;
+
+}
+
+.card h3 {
+
+  margin-bottom: 12px;
+
+  color: #15803d;
+
+}
+
+.card p {
+
+  color: #647c6c;
+
+  line-height: 1.6;
+
+}
+
+.about {
+
+  background: #14532d;
+
+  color: white;
+
+  text-align: center;
+
+}
+
+.about p {
+
+  max-width: 650px;
+
+  margin: auto;
+
+  line-height: 1.8;
+
+  color: #dcfce7;
 
 }
 
@@ -236,7 +454,37 @@ footer {
 
   padding: 30px;
 
-  color: #52745D;
+  background: #052e16;
+
+  color: #bbf7d0;
+
+}
+
+@media(max-width:650px) {
+
+  header {
+
+    flex-direction: column;
+
+    gap: 15px;
+
+  }
+
+  nav a {
+
+    margin: 0 7px;
+
+    font-size: 12px;
+
+  }
+
+  .hero {
+
+    min-height: 75vh;
+
+    padding: 65px 7%;
+
+  }
 
 }
 
@@ -246,882 +494,139 @@ footer {
 
 <body>
 
+<!-- OPENING ANIMATION -->
+
+<div id="intro">
+
+  <div class="logo-circle">
+
+    <span>L</span>
+
+  </div>
+
+  <div class="intro-title">LIFELOOP</div>
+
+  <div class="intro-sub">CONNECT • HELP • GROW</div>
+
+  <div class="loader"></div>
+
+</div>
+
+<!-- HEADER -->
+
 <header>
 
-  <h1>LIFELOOP</h1>
+  <div class="brand">🌱 LIFELOOP</div>
 
-  <p>CONNECT. HELP. GROW.</p>
+  <nav>
+
+    <a href="#home">Home</a>
+
+    <a href="#help">Help</a>
+
+    <a href="#about">About</a>
+
+  </nav>
 
 </header>
 
-<main>
+<!-- HERO -->
 
-<h2>One connection can change a life.</h2>
+<div class="hero" id="home">
 
-<p class="intro">
+  <div class="hero-content">
 
-Welcome to LIFELOOP — where people connect, share skills,
+    <h1>Together We Can <span>Make Life Better.</span></h1>
 
-ask for help and support each other.
+    <p>
 
-</p>
+      A community where people connect,
 
-<div class="card">
+      share their needs and help each other.
 
-  <h2>Need Help?</h2>
+      Small acts of kindness create big changes.
 
-  <p>Find people who can support you.</p>
+    </p>
 
-  <button onclick="showForm('helpForm')">Get Help</button>
+    <a href="#help" class="btn">Explore LIFELOOP</a>
 
-</div>
+    <a href="#about" class="btn btn-light">Learn More</a>
 
-<div class="card">
-<div class="search-box">
-  <h2>🔍 Find People Who Need Help</h2>
-  <p>Select a category to find help requests.</p>
-
-  <select id="searchCategory">
-    <option value="">All Categories</option>
-    <option>Education</option>
-    <option>Technology</option>
-    <option>Transport</option>
-    <option>Healthcare Support</option>
-    <option>Food</option>
-    <option>Home Services</option>
-    <option>Other</option>
-  </select>
-
-  <button id="searchButton">Search</button>
-  <button id="clearSearchButton" class="clear-search">Clear Search</button>
-  <p id="searchMessage"></p>
-
-</div>
-  
-  <h2>Want to Help Someone?</h2>
-
-  <p>Share your skills and make a difference.</p>
-
-  <button onclick="showForm('offerForm')">Help Someone</button>
+  </div>
 
 </div>
 
-<div class="form-box" id="helpForm">
+<!-- HELP SECTION -->
 
-  <h2>Request Help</h2>
+<section id="help">
 
-  <form id="helpSubmission">
+  <h2 class="section-title">How LIFELOOP Works</h2>
 
-    <label>Your name</label>
+  <div class="cards">
 
-    <input name="name" maxlength="100" required>
+    <div class="card">
 
-    <label>Help category</label>
+      <div class="emoji">🤝</div>
 
-    <select name="category" required>
+      <h3>Get Help</h3>
 
-      <option value="">Choose category</option>
-
-      <option>Education</option>
-
-      <option>Technology</option>
-
-      <option>Transport</option>
-
-      <option>Healthcare Support</option>
-
-      <option>Food</option>
-
-      <option>Home Services</option>
-
-      <option>Other</option>
-
-    </select>
-
-    <label>What help do you need?</label>
-
-    <textarea name="details" maxlength="2000" required></textarea>
-
-    <label>Your location</label>
-
-    <input name="location" maxlength="200" required>
-
-    <label>Contact information (private)</label>
-
-    <input name="contact" maxlength="100" required>
-
-    <button class="submit" type="submit">Submit Request</button>
-
-  </form>
-
-  <button class="cancel" onclick="closeForms()">Cancel</button>
-
-</div>
-
-<div class="form-box" id="offerForm">
-
-  <h2>Offer Help</h2>
-
-  <form id="offerSubmission">
-
-    <label>Your name</label>
-
-    <input name="name" maxlength="100" required>
-
-    <label>Help category</label>
-
-    <select name="category" required>
-
-      <option value="">Choose category</option>
-
-      <option>Education</option>
-
-      <option>Technology</option>
-
-      <option>Transport</option>
-
-      <option>Healthcare Support</option>
-
-      <option>Food</option>
-
-      <option>Home Services</option>
-
-      <option>Other</option>
-
-    </select>
-
-    <label>What help can you offer?</label>
-
-    <textarea name="details" maxlength="2000" required></textarea>
-
-    <label>Your location</label>
-
-    <input name="location" maxlength="200" required>
-
-    <label>Contact information (private)</label>
-
-    <input name="contact" maxlength="100" required>
-
-    <button class="submit" type="submit">Submit Offer</button>
-
-  </form>
-
-  <button class="cancel" onclick="closeForms()">Cancel</button>
-
-</div>
-
-<div id="message"></div>
-
-<h2>People Needing Help</h2>
-
-<p class="intro">Discover requests from your community.</p>
-
-<div id="publicRequests">Loading...</div>
-
-<h2>People Offering Help</h2>
-
-<p class="intro">Discover people ready to help.</p>
-
-<div id="publicOffers">Loading...</div>
-
-<h2>Possible Matches</h2>
-
-<p class="intro">Requests and offers with matching categories and locations.</p>
-
-<div id="matches">Loading...</div>
-
-<section id="adminArea">
-
-  <h2>Admin Dashboard</h2>
-
-  <details>
-
-    <summary>Admin Login</summary>
-
-    <div class="dashboard-box" id="loginBox">
-
-      <form id="loginForm">
-
-        <label>Admin email</label>
-
-        <input type="email" id="adminEmail" required>
-
-        <label>Password</label>
-
-        <input type="password" id="adminPassword" required>
-
-        <button class="submit" type="submit">Login</button>
-
-      </form>
-
-      <p id="loginMessage"></p>
+      <p>Share what you need and connect with people who can help.</p>
 
     </div>
 
-  </details>
+    <div class="card">
 
-  <div class="dashboard-box" id="dashboard" style="display:none">
+      <div class="emoji">❤️</div>
 
-    <h3>Welcome, Admin!</h3>
+      <h3>Give Help</h3>
 
-    <button id="refreshButton">Refresh</button>
+      <p>Offer your time, skills and support to others.</p>
 
-    <button class="cancel" id="logoutButton">Logout</button>
+    </div>
 
-    <h3>Private Help Requests</h3>
+    <div class="card">
 
-    <div id="requestsList"></div>
+      <div class="emoji">🌍</div>
 
-    <h3>Private Help Offers</h3>
+      <h3>Build Community</h3>
 
-    <div id="offersList"></div>
+      <p>Connect with people and make a positive difference.</p>
+
+    </div>
 
   </div>
 
 </section>
 
-<!-- SHOPPING PLATFORMS -->
-<section id="lifeloop-shopping" style="margin:35px 0;text-align:center;">
-  <h2>🛍️ Shopping Platforms</h2>
-  <p class="intro">Explore popular shopping websites in one place.</p>
+<!-- ABOUT -->
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin-top:20px;">
+<section class="about" id="about">
 
-    <a href="https://www.amazon.in/" target="_blank" rel="noopener" class="shop-link">Amazon</a>
-    <a href="https://www.flipkart.com/" target="_blank" rel="noopener" class="shop-link">Flipkart</a>
-    <a href="https://www.meesho.com/" target="_blank" rel="noopener" class="shop-link">Meesho</a>
-    <a href="https://www.myntra.com/" target="_blank" rel="noopener" class="shop-link">Myntra</a>
-    <a href="https://www.ajio.com/" target="_blank" rel="noopener" class="shop-link">AJIO</a>
-    <a href="https://www.nykaa.com/" target="_blank" rel="noopener" class="shop-link">Nykaa</a>
-    <a href="https://www.snapdeal.com/" target="_blank" rel="noopener" class="shop-link">Snapdeal</a>
-    <a href="https://www.tatacliq.com/" target="_blank" rel="noopener" class="shop-link">Tata CLiQ</a>
-    <a href="https://www.croma.com/" target="_blank" rel="noopener" class="shop-link">Croma</a>
-    <a href="https://www.reliancedigital.in/" target="_blank" rel="noopener" class="shop-link">Reliance Digital</a>
-    <a href="https://www.bigbasket.com/" target="_blank" rel="noopener" class="shop-link">BigBasket</a>
-    <a href="https://www.zepto.com/" target="_blank" rel="noopener" class="shop-link">Zepto</a>
-    <a href="https://www.ikea.com/in/en/" target="_blank" rel="noopener" class="shop-link">IKEA</a>
-    <a href="https://www.firstcry.com/" target="_blank" rel="noopener" class="shop-link">FirstCry</a>
-    <a href="https://www.purplle.com/" target="_blank" rel="noopener" class="shop-link">Purplle</a>
-    <a href="https://www.decathlon.in/" target="_blank" rel="noopener" class="shop-link">Decathlon</a>
-  </div>
+  <h2 class="section-title">About LIFELOOP</h2>
+
+  <p>
+
+    LIFELOOP is built on one simple idea:
+
+    everyone deserves help, and everyone
+
+    has something valuable to offer.
+
+    Together, we can build a better community.
+
+  </p>
+
 </section>
-
-<style>
-#lifeloop-shopping .shop-link {
-  display:block;
-  background:white;
-  color:#14532D;
-  border:1px solid #bbd5c2;
-  padding:17px 10px;
-  border-radius:12px;
-  text-decoration:none;
-  font-weight:bold;
-  box-shadow:0 3px 12px #0000000d;
-}
-
-#lifeloop-shopping .shop-link:hover {
-  background:#DCFCE7;
-}
-</style>
-
-</main>
 
 <footer>
 
-  © 2026 LIFELOOP. People helping people.
+  <h2>LIFELOOP 🌱</h2>
+
+  <p>Connect • Help • Grow</p>
+
+  <p>© 2026 LIFELOOP. All rights reserved.</p>
 
 </footer>
-
-<script type="module">
-
-import { initializeApp } from
-
-"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
-import {
-
-  getAuth,
-
-  signInWithEmailAndPassword,
-
-  onAuthStateChanged,
-
-  signOut
-
-} from
-
-"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-import {
-
-  getFirestore,
-
-  collection,
-
-  doc,
-
-  writeBatch,
-
-  serverTimestamp,
-
-  getDocs
-
-} from
-
-"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-// FIREBASE CONFIGURATION
-
-const firebaseConfig = {
-
-  apiKey: "AIzaSyCZ3sKpUMFsqUW8nTw7Kbf8T6sh82f19G4",
-
-  authDomain: "lifeloop-1bbfb.firebaseapp.com",
-
-  projectId: "lifeloop-1bbfb",
-
-  storageBucket: "lifeloop-1bbfb.firebasestorage.app",
-
-  messagingSenderId: "818623814854",
-
-  appId: "1:818623814854:web:6db7140c496901ed2b8bc7",
-
-  measurementId: "G-C4R2P8SWZ9"
-
-};
-
-const ADMIN_UID = "mpwNsjxKougrMbNIdz1ImQrb5vq1";
-
-const app = initializeApp(firebaseConfig);
-
-const auth = getAuth(app);
-
-const db = getFirestore(app);
-
-const $ = id => document.getElementById(id);
-
-window.showForm = function(id) {
-
-  closeForms();
-
-  $(id).style.display = "block";
-
-  $("message").style.display = "none";
-
-  $(id).scrollIntoView({behavior:"smooth"});
-
-};
-
-window.closeForms = function() {
-
-  $("helpForm").style.display = "none";
-
-  $("offerForm").style.display = "none";
-
-};
-
-function normalize(value) {
-
-  return value.trim().toLowerCase().replace(/\s+/g, " ");
-
-}
-
-// SUBMIT FORMS
-
-async function saveSubmission(form, privateCollection, publicCollection, type) {
-
-  const button = form.querySelector('button[type="submit"]');
-
-  button.disabled = true;
-
-  button.textContent = "Submitting...";
-
-  const data = {
-
-    name: form.elements.name.value.trim(),
-
-    category: form.elements.category.value,
-
-    details: form.elements.details.value.trim(),
-
-    location: form.elements.location.value.trim(),
-
-    contact: form.elements.contact.value.trim()
-
-  };
-
-  try {
-
-    const batch = writeBatch(db);
-
-    const privateRef = doc(collection(db, privateCollection));
-
-    const publicRef = doc(collection(db, publicCollection));
-
-    // PRIVATE INFORMATION
-
-    batch.set(privateRef, {
-
-      ...data,
-
-      createdAt: serverTimestamp()
-
-    });
-
-    // PUBLIC INFORMATION - NO CONTACT DETAILS
-
-    batch.set(publicRef, {
-
-      name: data.name,
-
-      category: data.category,
-
-      details: data.details,
-
-      location: data.location,
-
-      createdAt: serverTimestamp()
-
-    });
-
-    await batch.commit();
-
-    $("message").textContent =
-
-      "Thank you! Your " + type + " was submitted successfully.";
-
-    $("message").style.display = "block";
-
-    form.reset();
-
-    closeForms();
-
-    await loadPublicListings();
-
-    $("message").scrollIntoView({behavior:"smooth"});
-
-  } catch (error) {
-
-    console.error(error);
-
-    $("message").textContent =
-
-      "Submission failed. Please try again later.";
-
-    $("message").style.display = "block";
-
-  } finally {
-
-    button.disabled = false;
-
-    button.textContent =
-
-      type === "help request" ? "Submit Request" : "Submit Offer";
-
-  }
-
-}
-
-$("helpSubmission").addEventListener("submit", event => {
-
-  event.preventDefault();
-
-  saveSubmission(
-
-    event.target,
-
-    "help_requests",
-
-    "public_requests",
-
-    "help request"
-
-  );
-
-});
-
-$("offerSubmission").addEventListener("submit", event => {
-
-  event.preventDefault();
-
-  saveSubmission(
-
-    event.target,
-
-    "help_offers",
-
-    "public_offers",
-
-    "help offer"
-
-  );
-
-});
-
-// PUBLIC LISTINGS
-
-let requests = [];
-
-let offers = [];
-
-function createListing(item, type) {
-
-  const div = document.createElement("div");
-
-  div.className = "listing";
-
-  const heading = document.createElement("h3");
-
-  heading.textContent = item.name;
-
-  const category = document.createElement("p");
-
-  category.textContent = "Category: " + item.category;
-
-  const details = document.createElement("p");
-
-  details.textContent = item.details;
-
-  const location = document.createElement("p");
-
-  location.textContent = "Location: " + item.location;
-
-  const label = document.createElement("small");
-
-  label.textContent = type;
-
-  div.append(heading, category, details, location, label);
-
-  return div;
-
-}
-
-
-async function loadPublicListings() {
-
-  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
-    $("publicRequests").textContent = "🔒 Admin access only.";
-    $("publicOffers").textContent = "🔒 Admin access only.";
-    $("matches").textContent = "🔒 Admin access only.";
-    return;
-  }
-
-  try {
-    const [requestSnapshot, offerSnapshot] = await Promise.all([
-      getDocs(collection(db, "help_requests")),
-      getDocs(collection(db, "help_offers"))
-    ]);
-
-    requests = requestSnapshot.docs.map(d => ({
-      id: d.id,
-      ...d.data()
-    }));
-
-    offers = offerSnapshot.docs.map(d => ({
-      id: d.id,
-      ...d.data()
-    }));
-
-    displayRequests(requests);
-
-    $("publicOffers").replaceChildren();
-
-    offers.forEach(item => {
-      $("publicOffers").appendChild(
-        createListing(item, "Offering help")
-      );
-    });
-
-    showMatches();
-
-  } catch (error) {
-    console.error(error);
-    $("publicRequests").textContent = "Could not load private requests.";
-    $("publicOffers").textContent = "Could not load private offers.";
-    $("matches").textContent = "Could not load matches.";
-  }
-}
-
-  const container = $("publicRequests");
-  container.replaceChildren();
-
-  if (!list.length) {
-    container.textContent = "No people found in this category.";
-    return;
-  }
-
-  list.forEach(item => {
-    container.appendChild(
-      createListing(item, "Looking for help")
-    );
-  });
-}
-
-$("searchButton").addEventListener("click", () => {
-  const category = $("searchCategory").value;
-
-  const filtered = category
-    ? requests.filter(item =>
-        normalize(item.category) === normalize(category)
-      )
-    : requests;
-
-  displayRequests(filtered);
-
-  $("searchMessage").textContent =
-    filtered.length + " help request(s) found.";
-});
-
-$("clearSearchButton").addEventListener("click", () => {
-  $("searchCategory").value = "";
-  $("searchMessage").textContent = "";
-  displayRequests(requests);
-});
-// MATCHING SYSTEM
-
-function showMatches() {
-
-  const container = $("matches");
-
-  container.replaceChildren();
-
-  let count = 0;
-
-  requests.forEach(request => {
-
-    offers.forEach(offer => {
-
-      const sameCategory =
-
-        normalize(request.category) === normalize(offer.category);
-
-      const sameLocation =
-
-        normalize(request.location) === normalize(offer.location);
-
-      if (sameCategory && sameLocation) {
-
-        count++;
-
-        const box = document.createElement("div");
-
-        box.className = "match";
-
-        const title = document.createElement("h3");
-
-        title.textContent = "Possible Match Found!";
-
-        const requestText = document.createElement("p");
-
-        requestText.textContent =
-
-          request.name + " needs help with " + request.category;
-
-        const offerText = document.createElement("p");
-
-        offerText.textContent =
-
-          offer.name + " can help with " + offer.category;
-
-        const location = document.createElement("p");
-
-        location.textContent = "Location: " + request.location;
-
-        const privacy = document.createElement("small");
-
-        privacy.textContent =
-
-          "Contact details are private. Please contact LIFELOOP admin to arrange a safe connection.";
-
-        box.append(title, requestText, offerText, location, privacy);
-
-        container.appendChild(box);
-
-      }
-
-    });
-
-  });
-
-  if (!count) {
-
-    container.textContent =
-
-      "No matching requests and offers yet. Check again later.";
-
-  }
-
-}
-
-// ADMIN LOGIN
-
-$("loginForm").addEventListener("submit", async event => {
-
-  event.preventDefault();
-
-  $("loginMessage").textContent = "Logging in...";
-
-  try {
-
-    const result = await signInWithEmailAndPassword(
-
-      auth,
-
-      $("adminEmail").value.trim(),
-
-      $("adminPassword").value
-
-    );
-
-    if (result.user.uid !== ADMIN_UID) {
-
-      await signOut(auth);
-
-      $("loginMessage").textContent =
-
-        "This account is not authorized as LIFELOOP admin.";
-
-      return;
-
-    }
-
-    $("adminPassword").value = "";
-
-  } catch (error) {
-
-    console.error(error);
-
-    $("loginMessage").textContent =
-
-      "Login failed. Check your email and password.";
-
-  }
-
-});
-
-onAuthStateChanged(auth, user => {
-
-  const isAdmin = user && user.uid === ADMIN_UID;
-
-  $("loginBox").style.display = isAdmin ? "none" : "block";
-
-  $("dashboard").style.display = isAdmin ? "block" : "none";
-
-  if (isAdmin) {
-
-    loadDashboard();
-
-  }
-
-});
-
-// PRIVATE ADMIN DASHBOARD
-
-async function displayRecords(collectionName, elementId) {
-
-  const list = $(elementId);
-
-  list.textContent = "Loading...";
-
-  try {
-
-    const snapshot = await getDocs(
-
-      collection(db, collectionName)
-
-    );
-
-    list.replaceChildren();
-
-    if (snapshot.empty) {
-
-      list.textContent = "No submissions yet.";
-
-      return;
-
-    }
-
-    snapshot.forEach(documentSnapshot => {
-
-      const data = documentSnapshot.data();
-
-      const record = document.createElement("div");
-
-      record.className = "record";
-
-      const fields = [
-
-        ["Name", data.name],
-
-        ["Category", data.category],
-
-        ["Details", data.details],
-
-        ["Location", data.location],
-
-        ["Contact", data.contact],
-
-        ["Submitted", data.createdAt?.toDate
-
-          ? data.createdAt.toDate().toLocaleString()
-
-          : "Date unavailable"]
-
-      ];
-
-      fields.forEach(([label, value]) => {
-
-        const p = document.createElement("p");
-
-        const strong = document.createElement("strong");
-
-        strong.textContent = label + ": ";
-
-        p.append(strong, document.createTextNode(value || ""));
-
-        record.appendChild(p);
-
-      });
-
-      list.appendChild(record);
-
-    });
-
-  } catch (error) {
-
-    console.error(error);
-
-    list.textContent =
-
-      "Could not load records. Check Firestore rules.";
-
-  }
-
-}
-
-async function loadDashboard() {
-
-  await Promise.all([
-
-    displayRecords("help_requests", "requestsList"),
-
-    displayRecords("help_offers", "offersList")
-
-  ]);
-
-}
-
-$("refreshButton").addEventListener("click", loadDashboard);
-
-$("logoutButton").addEventListener("click", async () => {
-
-  await signOut(auth);
-
-});
-
-loadPublicListings();
-
-</script>
 
 </body>
 
