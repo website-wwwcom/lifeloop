@@ -1,385 +1,957 @@
 
+
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>LIFELOOP - Connect Help Grow</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
 
-html {
-  scroll-behavior: smooth;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
-body {
-  font-family: Arial, sans-serif;
-  background: #F0FDF4;
-  color: #153C29;
-  overflow-x: hidden;
-}
+body{font-family:Arial,sans-serif;background:#f0fdf4;color:#17231c}
 
-/* OPENING SCREEN */
+header{background:#14532d;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 
-#intro {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: linear-gradient(135deg, #052E16, #166534);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  animation: introExit 1s ease 4s forwards;
-}
+.logo{font-size:25px;font-weight:bold}
 
-.intro-title {
-  color: white;
-  font-size: clamp(40px, 9vw, 65px);
-  font-weight: 900;
-  letter-spacing: 9px;
-  opacity: 0;
-  animation: textAppear 1.5s ease forwards;
-}
+nav{display:flex;gap:15px;flex-wrap:wrap}
 
-.intro-sub {
-  color: #86EFAC;
-  font-size: 13px;
-  letter-spacing: 5px;
-  margin-top: 18px;
-  opacity: 0;
-  animation: textAppear 1.5s ease .7s forwards;
-}
+nav a{color:white;text-decoration:none;font-weight:bold}
 
-@keyframes textAppear {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+.hero{text-align:center;padding:65px 20px;background:#dcfce7}
 
-@keyframes introExit {
-  to {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-}
+.hero h1{font-size:42px;color:#14532d;margin-bottom:12px}
 
-/* HEADER */
+.hero p{font-size:18px}
 
-header {
-  padding: 20px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: white;
-  box-shadow: 0 3px 15px #00000010;
-  position: relative;
-  z-index: 10;
-}
+.container{max-width:1000px;margin:auto;padding:35px 18px}
 
-.brand {
-  font-size: 25px;
-  font-weight: 900;
-  color: #15803D;
-}
+.section-title{text-align:center;color:#14532d;margin-bottom:22px}
 
-nav a {
-  text-decoration: none;
-  color: #153C29;
-  margin-left: 20px;
-  font-size: 14px;
-  font-weight: bold;
-  transition: .3s;
-}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 
-nav a:hover {
-  color: #16A34A;
-}
+.card{background:white;padding:23px;border-radius:14px;box-shadow:0 3px 12px #00000012}
 
-/* HERO */
+.card h3{color:#166534;margin-bottom:10px}
 
-.hero {
-  min-height: 85vh;
-  padding: 100px 8%;
-  display: flex;
-  align-items: center;
-  background: linear-gradient(135deg, #DCFCE7, #F0FDF4);
-}
+button{background:#15803d;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
 
-.hero-content {
-  max-width: 650px;
-  animation: slideUp 1s ease;
-}
+button:hover{background:#166534}
 
-.hero h1 {
-  font-size: clamp(42px, 8vw, 75px);
-  line-height: 1.1;
-}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:white}
 
-.hero h1 span {
-  color: #16A34A;
-}
+textarea{min-height:90px;resize:vertical}
 
-.hero p {
-  color: #47735A;
-  font-size: 18px;
-  line-height: 1.7;
-  margin: 25px 0;
-}
+label{font-weight:bold;font-size:14px}
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+.form-box{background:white;padding:22px;border-radius:14px;max-width:600px;margin:18px auto;box-shadow:0 3px 12px #00000012}
 
-/* BUTTONS */
+.hidden{display:none!important}
 
-.btn {
-  display: inline-block;
-  padding: 15px 27px;
-  border-radius: 12px;
-  background: #16A34A;
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  margin: 5px;
-  transition: .3s;
-  border: none;
-  cursor: pointer;
-}
+.listing{background:white;padding:17px;border-radius:12px;margin:12px 0;border-left:5px solid #16a34a}
 
-.btn:hover {
-  background: #166534;
-  transform: translateY(-4px);
-}
+.listing h3{color:#166534;margin-bottom:7px}
 
-.btn-light {
-  background: white;
-  color: #15803D;
-  border: 1px solid #86EFAC;
-}
+.small{font-size:13px;color:#64748b}
 
-/* HELP SECTION */
+.status{padding:12px;border-radius:8px;margin:12px 0;background:#ecfdf5;color:#166534}
 
-section {
-  padding: 75px 8%;
-}
+.error{background:#fef2f2;color:#991b1b}
 
-.section-title {
-  text-align: center;
-  font-size: 35px;
-  margin-bottom: 40px;
-}
+.admin-box{background:#e2e8f0;padding:18px;border-radius:12px;margin-top:20px}
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
-}
+.danger{background:#dc2626}
 
-.card {
-  background: white;
-  padding: 35px 25px;
-  border-radius: 20px;
-  text-align: center;
-  box-shadow: 0 8px 30px #14532D10;
-  transition: .3s;
-}
+footer{text-align:center;background:#14532d;color:white;padding:25px;margin-top:35px}
 
-.card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 30px #14532D20;
-}
+@media(max-width:500px){.hero h1{font-size:32px}header{justify-content:center}}
 
-.card .emoji {
-  font-size: 45px;
-  margin-bottom: 18px;
-}
-
-.card h3 {
-  margin-bottom: 12px;
-  color: #15803D;
-}
-
-.card p {
-  color: #647C6C;
-  line-height: 1.6;
-}
-
-/* ABOUT */
-
-.about {
-  background: #14532D;
-  color: white;
-  text-align: center;
-}
-
-.about p {
-  max-width: 650px;
-  margin: auto;
-  line-height: 1.8;
-  color: #DCFCE7;
-}
-
-/* FOOTER */
-
-footer {
-  text-align: center;
-  padding: 30px;
-  background: #052E16;
-  color: #BBF7D0;
-}
-
-footer p {
-  margin-top: 10px;
-}
-
-/* MOBILE */
-
-@media(max-width: 650px) {
-  header {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  nav a {
-    margin: 0 7px;
-    font-size: 12px;
-  }
-
-  .hero {
-    min-height: 75vh;
-    padding: 65px 7%;
-  }
-
-  .intro-title {
-    letter-spacing: 5px;
-  }
-}
 </style>
+
 </head>
 
 <body>
 
-<!-- OPENING SCREEN -->
-
-<div id="intro">
-  <h1 class="intro-title">LIFELOOP</h1>
-  <p class="intro-sub">CONNECT • HELP • GROW</p>
-</div>
-
-<!-- HEADER -->
-
 <header>
-  <div class="brand">LIFELOOP</div>
+
+  <div class="logo">LIFELOOP</div>
 
   <nav>
+
     <a href="#home">Home</a>
+
     <a href="#help">Help</a>
+
+    <a href="#community">Community</a>
+
     <a href="#about">About</a>
+
   </nav>
+
 </header>
 
-<!-- HERO -->
+<section class="hero" id="home">
 
-<div class="hero" id="home">
-  <div class="hero-content">
+  <h1>LIFELOOP</h1>
 
-    <h1>
-      Together We Can
-      <span>Make Life Better.</span>
-    </h1>
+  <p>CONNECT • HELP • GROW</p>
 
-    <p>
-      A community where people connect,
-      share their needs and help each other.
-      Small acts of kindness create big changes.
-    </p>
+  <p style="margin-top:18px">Together, we can make a difference.</p>
 
-    <a href="#help" class="btn">Explore LIFELOOP</a>
-    <a href="#about" class="btn btn-light">Learn More</a>
+</section>
 
-  </div>
-</div>
+<section class="container" id="help">
 
-<!-- HELP SECTION -->
-
-<section id="help">
-
-  <h2 class="section-title">How LIFELOOP Works</h2>
+  <h2 class="section-title">How can we help?</h2>
 
   <div class="cards">
 
     <div class="card">
-      <div class="emoji">🤝</div>
-      <h3>Get Help</h3>
-      <p>
-        Share what you need and connect
-        with people who can help.
-      </p>
+
+      <h3>🤝 Get Help</h3>
+
+      <p>Need support? Tell our community what you need.</p>
+
+      <br>
+
+      <button onclick="showForm('getForm')">Request Help</button>
+
     </div>
 
     <div class="card">
-      <div class="emoji">❤️</div>
-      <h3>Give Help</h3>
-      <p>
-        Offer your time, skills and support
-        to others.
-      </p>
-    </div>
 
-    <div class="card">
-      <div class="emoji">🌍</div>
-      <h3>Build Community</h3>
-      <p>
-        Connect with people and make
-        a positive difference.
-      </p>
+      <h3>💚 Give Help</h3>
+
+      <p>Can you help someone? Share what you can offer.</p>
+
+      <br>
+
+      <button onclick="showForm('giveForm')">Offer Help</button>
+
     </div>
 
   </div>
 
 </section>
 
-<!-- ABOUT -->
+<section class="container">
 
-<section class="about" id="about">
+  <div class="form-box hidden" id="getForm">
 
-  <h2 class="section-title">About LIFELOOP</h2>
+    <h2>Request Help</h2>
 
-  <p>
-    LIFELOOP is built on one simple idea:
-    everyone deserves help, and everyone
-    has something valuable to offer.
-    Together, we can build a better community.
-  </p>
+    <p class="small">Your contact details are only visible to the administrator.</p>
+
+    <form id="getHelpForm">
+
+      <label>Your name</label>
+
+      <input name="name" required maxlength="80" placeholder="Enter your name">
+
+      <label>Phone number</label>
+
+      <input name="phone" required type="tel" maxlength="25" placeholder="Enter phone number">
+
+      <label>Location</label>
+
+      <input name="location" required maxlength="120" placeholder="Your location">
+
+      <label>Category</label>
+
+      <select name="category" required>
+
+        <option value="">Select category</option>
+
+        <option>Education</option>
+
+        <option>Food</option>
+
+        <option>Medical</option>
+
+        <option>Jobs</option>
+
+        <option>Transportation</option>
+
+        <option>Financial Assistance</option>
+
+        <option>Household Help</option>
+
+        <option>Technology</option>
+
+        <option>Other</option>
+
+      </select>
+
+      <label>What help do you need?</label>
+
+      <textarea name="details" required maxlength="1000" placeholder="Explain what help you need"></textarea>
+
+      <button type="submit" id="getSubmit">Submit Request</button>
+
+    </form>
+
+    <p id="getMessage"></p>
+
+  </div>
+
+  <div class="form-box hidden" id="giveForm">
+
+    <h2>Offer Help</h2>
+
+    <p class="small">Your contact details are only visible to the administrator.</p>
+
+    <form id="giveHelpForm">
+
+      <label>Your name</label>
+
+      <input name="name" required maxlength="80" placeholder="Enter your name">
+
+      <label>Phone number</label>
+
+      <input name="phone" required type="tel" maxlength="25" placeholder="Enter phone number">
+
+      <label>Location</label>
+
+      <input name="location" required maxlength="120" placeholder="Your location">
+
+      <label>Category</label>
+
+      <select name="category" required>
+
+        <option value="">Select category</option>
+
+        <option>Education</option>
+
+        <option>Food</option>
+
+        <option>Medical</option>
+
+        <option>Jobs</option>
+
+        <option>Transportation</option>
+
+        <option>Financial Assistance</option>
+
+        <option>Household Help</option>
+
+        <option>Technology</option>
+
+        <option>Other</option>
+
+      </select>
+
+      <label>What help can you offer?</label>
+
+      <textarea name="details" required maxlength="1000" placeholder="Explain what help you can offer"></textarea>
+
+      <label>Instagram username (optional)</label>
+
+      <input name="instagram" maxlength="50" placeholder="@yourusername">
+
+      <button type="submit" id="giveSubmit">Submit Offer</button>
+
+    </form>
+
+    <p id="giveMessage"></p>
+
+  </div>
 
 </section>
 
-<!-- FOOTER -->
+<section class="container" id="community">
+
+  <h2 class="section-title">Community</h2>
+
+  <p style="text-align:center;margin-bottom:20px">See how people are helping each other.</p>
+
+  <div style="max-width:400px;margin:auto">
+
+    <label>Filter by category</label>
+
+    <select id="publicCategory">
+
+      <option value="">All categories</option>
+
+      <option>Education</option>
+
+      <option>Food</option>
+
+      <option>Medical</option>
+
+      <option>Jobs</option>
+
+      <option>Transportation</option>
+
+      <option>Financial Assistance</option>
+
+      <option>Household Help</option>
+
+      <option>Technology</option>
+
+      <option>Other</option>
+
+    </select>
+
+  </div>
+
+  <div id="publicListings">
+
+    <p class="small">Loading community listings...</p>
+
+  </div>
+
+</section>
+
+<section class="container" id="about">
+
+  <h2 class="section-title">About LIFELOOP</h2>
+
+  <div class="card">
+
+    <p>LIFELOOP connects people who need help with people who are willing to help. Our mission is to build a supportive community through kindness and cooperation.</p>
+
+  </div>
+
+</section>
+
+<section class="container" id="admin">
+
+  <h2 class="section-title">Admin Space</h2>
+
+  <div class="form-box" id="adminLogin">
+
+    <h3>Administrator Login</h3>
+
+    <p class="small">Only authorized administrators can access private submissions.</p>
+
+    <form id="loginForm">
+
+      <label>Admin email</label>
+
+      <input id="adminEmail" type="email" required placeholder="Admin email">
+
+      <label>Password</label>
+
+      <input id="adminPassword" type="password" required placeholder="Password">
+
+      <button type="submit">Login</button>
+
+    </form>
+
+    <p id="loginMessage"></p>
+
+  </div>
+
+  <div class="hidden" id="adminDashboard">
+
+    <div class="admin-box">
+
+      <h2>🔐 Private Admin Dashboard</h2>
+
+      <p>Only your authorized Firebase account can see this information.</p>
+
+      <br>
+
+      <button onclick="logoutAdmin()">Logout</button>
+
+    </div>
+
+    <div class="cards" style="margin-top:20px">
+
+      <div class="card">
+
+        <h3>Total Requests</h3>
+
+        <h2 id="requestCount">0</h2>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Total Offers</h3>
+
+        <h2 id="offerCount">0</h2>
+
+      </div>
+
+    </div>
+
+    <div class="admin-box">
+
+      <label>Search name or location</label>
+
+      <input id="adminSearch" placeholder="Search...">
+
+      <label>Filter by category</label>
+
+      <select id="adminCategory">
+
+        <option value="">All categories</option>
+
+        <option>Education</option>
+
+        <option>Food</option>
+
+        <option>Medical</option>
+
+        <option>Jobs</option>
+
+        <option>Transportation</option>
+
+        <option>Financial Assistance</option>
+
+        <option>Household Help</option>
+
+        <option>Technology</option>
+
+        <option>Other</option>
+
+      </select>
+
+      <label>Submission type</label>
+
+      <select id="adminType">
+
+        <option value="">All submissions</option>
+
+        <option value="get">Get Help</option>
+
+        <option value="give">Give Help</option>
+
+      </select>
+
+    </div>
+
+    <div id="adminListings"></div>
+
+  </div>
+
+</section>
 
 <footer>
-  <h2>LIFELOOP</h2>
-  <p>Connect • Help • Grow</p>
-  <p>© 2026 LIFELOOP. All rights reserved.</p>
+
+  <h3>LIFELOOP</h3>
+
+  <p>CONNECT • HELP • GROW</p>
+
+  <p class="small" style="color:#dcfce7;margin-top:10px">Building a better community together.</p>
+
 </footer>
 
+<!-- Firebase SDK -->
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+
+// =====================================
+
+// 1. ADD YOUR FIREBASE CONFIGURATION
+
+// =====================================
+
+const firebaseConfig = {
+
+  apiKey: "YOUR_API_KEY",
+
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+
+  projectId: "YOUR_PROJECT_ID",
+
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+
+  messagingSenderId: "YOUR_SENDER_ID",
+
+  appId: "YOUR_APP_ID"
+
+};
+
+// =====================================
+
+// 2. ADD YOUR ADMIN UID
+
+// =====================================
+
+const ADMIN_UID = "YOUR_ADMIN_UID";
+
+// =====================================
+
+// 3. CONNECT FIREBASE
+
+// =====================================
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+
+const db = firebase.firestore();
+
+let allSubmissions = [];
+
+let isAdmin = false;
+
+function showForm(id) {
+
+  document.getElementById("getForm").classList.add("hidden");
+
+  document.getElementById("giveForm").classList.add("hidden");
+
+  document.getElementById(id).classList.remove("hidden");
+
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+
+}
+
+function safe(value) {
+
+  return String(value || "").replace(/[&<>"']/g, char => ({
+
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+
+  })[char]);
+
+}
+
+function showMessage(id, message, error=false) {
+
+  const el = document.getElementById(id);
+
+  el.textContent = message;
+
+  el.className = error ? "error status" : "status";
+
+}
+
+function formData(form) {
+
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  Object.keys(data).forEach(key => data[key] = data[key].trim());
+
+  return data;
+
+}
+
+// =====================================
+
+// 4. SUBMIT PRIVATE AND PUBLIC RECORDS
+
+// =====================================
+
+async function submitHelp(form, type, messageId, buttonId) {
+
+  const button = document.getElementById(buttonId);
+
+  button.disabled = true;
+
+  button.textContent = "Submitting...";
+
+  try {
+
+    const data = formData(form);
+
+    if (type === "give" && data.instagram) {
+
+      data.instagram = data.instagram.replace(/^@/, "");
+
+    }
+
+    const id = db.collection("submissions").doc().id;
+
+    const privateRecord = {
+
+      ...data,
+
+      type,
+
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+
+    };
+
+    const publicRecord = {
+
+      name: data.name,
+
+      location: data.location,
+
+      category: data.category,
+
+      details: data.details,
+
+      type,
+
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+
+    };
+
+    // Instagram is optional and shown publicly only if provided.
+
+    if (type === "give" && data.instagram) {
+
+      publicRecord.instagram = data.instagram;
+
+    }
+
+    const batch = db.batch();
+
+    batch.set(db.collection("submissions").doc(id), privateRecord);
+
+    batch.set(db.collection("publicListings").doc(id), publicRecord);
+
+    await batch.commit();
+
+    form.reset();
+
+    showMessage(messageId, "Thank you! Your submission was successful.");
+
+  } catch(error) {
+
+    console.error(error);
+
+    showMessage(messageId, "Could not submit. Please check your internet or Firebase setup.", true);
+
+  } finally {
+
+    button.disabled = false;
+
+    button.textContent = type === "get" ? "Submit Request" : "Submit Offer";
+
+  }
+
+}
+
+document.getElementById("getHelpForm").addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  submitHelp(event.target, "get", "getMessage", "getSubmit");
+
+});
+
+document.getElementById("giveHelpForm").addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  submitHelp(event.target, "give", "giveMessage", "giveSubmit");
+
+});
+
+// =====================================
+
+// 5. PUBLIC COMMUNITY LISTINGS
+
+// =====================================
+
+async function loadPublicListings() {
+
+  const area = document.getElementById("publicListings");
+
+  try {
+
+    const snapshot = await db.collection("publicListings")
+
+      .orderBy("createdAt", "desc")
+
+      .limit(100)
+
+      .get();
+
+    const listings = snapshot.docs.map(doc => ({id:doc.id,...doc.data()}));
+
+    const category = document.getElementById("publicCategory").value;
+
+    const filtered = listings.filter(item =>
+
+      !category || item.category === category
+
+    );
+
+    if (!filtered.length) {
+
+      area.innerHTML = "<p>No community listings found.</p>";
+
+      return;
+
+    }
+
+    area.innerHTML = filtered.map(item => `
+
+      <div class="listing">
+
+        <h3>${item.type === "get" ? "🤝 Help Requested" : "💚 Help Offered"}</h3>
+
+        <p><b>Name:</b> ${safe(item.name)}</p>
+
+        <p><b>Location:</b> ${safe(item.location)}</p>
+
+        <p><b>Category:</b> ${safe(item.category)}</p>
+
+        <p><b>Details:</b> ${safe(item.details)}</p>
+
+        ${item.instagram ? `<p><b>Instagram:</b> @${safe(item.instagram)}</p>` : ""}
+
+      </div>
+
+    `).join("");
+
+  } catch(error) {
+
+    console.error(error);
+
+    area.innerHTML = "<p>Unable to load listings. Check Firebase configuration and rules.</p>";
+
+  }
+
+}
+
+document.getElementById("publicCategory").addEventListener("change", loadPublicListings);
+
+// =====================================
+
+// 6. ADMIN LOGIN
+
+// =====================================
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  const email = document.getElementById("adminEmail").value.trim();
+
+  const password = document.getElementById("adminPassword").value;
+
+  const message = document.getElementById("loginMessage");
+
+  message.textContent = "Checking login...";
+
+  try {
+
+    const result = await auth.signInWithEmailAndPassword(email, password);
+
+    if (result.user.uid !== ADMIN_UID) {
+
+      await auth.signOut();
+
+      message.textContent = "Access denied. This account is not an authorized admin.";
+
+      return;
+
+    }
+
+    message.textContent = "";
+
+  } catch(error) {
+
+    console.error(error);
+
+    message.textContent = "Login failed. Check your email and password.";
+
+  }
+
+});
+
+auth.onAuthStateChanged(user => {
+
+  isAdmin = !!user && user.uid === ADMIN_UID;
+
+  document.getElementById("adminLogin").classList.toggle("hidden", isAdmin);
+
+  document.getElementById("adminDashboard").classList.toggle("hidden", !isAdmin);
+
+  if (isAdmin) {
+
+    loadAdminListings();
+
+  } else {
+
+    allSubmissions = [];
+
+  }
+
+});
+
+async function logoutAdmin() {
+
+  await auth.signOut();
+
+}
+
+// =====================================
+
+// 7. PRIVATE ADMIN LISTINGS
+
+// =====================================
+
+async function loadAdminListings() {
+
+  if (!isAdmin || !auth.currentUser || auth.currentUser.uid !== ADMIN_UID) return;
+
+  const area = document.getElementById("adminListings");
+
+  area.innerHTML = "<p>Loading private submissions...</p>";
+
+  try {
+
+    const snapshot = await db.collection("submissions")
+
+      .orderBy("createdAt", "desc")
+
+      .limit(500)
+
+      .get();
+
+    if (!isAdmin) return;
+
+    allSubmissions = snapshot.docs.map(doc => ({id:doc.id,...doc.data()}));
+
+    document.getElementById("requestCount").textContent =
+
+      allSubmissions.filter(item => item.type === "get").length;
+
+    document.getElementById("offerCount").textContent =
+
+      allSubmissions.filter(item => item.type === "give").length;
+
+    renderAdminListings();
+
+  } catch(error) {
+
+    console.error(error);
+
+    area.innerHTML = "<p class='error status'>Unable to load private records. Check Firestore security rules.</p>";
+
+  }
+
+}
+
+function renderAdminListings() {
+
+  const search = document.getElementById("adminSearch").value.toLowerCase();
+
+  const category = document.getElementById("adminCategory").value;
+
+  const type = document.getElementById("adminType").value;
+
+  const filtered = allSubmissions.filter(item => {
+
+    const matchesSearch =
+
+      (item.name || "").toLowerCase().includes(search) ||
+
+      (item.location || "").toLowerCase().includes(search);
+
+    return matchesSearch &&
+
+      (!category || item.category === category) &&
+
+      (!type || item.type === type);
+
+  });
+
+  const area = document.getElementById("adminListings");
+
+  if (!filtered.length) {
+
+    area.innerHTML = "<p>No matching submissions.</p>";
+
+    return;
+
+  }
+
+  area.innerHTML = filtered.map(item => `
+
+    <div class="listing">
+
+      <h3>${item.type === "get" ? "🤝 Help Request" : "💚 Help Offer"}</h3>
+
+      <p><b>Name:</b> ${safe(item.name)}</p>
+
+      <p><b>Phone:</b> ${safe(item.phone)}</p>
+
+      <p><b>Location:</b> ${safe(item.location)}</p>
+
+      <p><b>Category:</b> ${safe(item.category)}</p>
+
+      <p><b>Details:</b> ${safe(item.details)}</p>
+
+      ${item.instagram ? `<p><b>Instagram:</b> @${safe(item.instagram)}</p>` : ""}
+
+      <br>
+
+      <button class="danger" onclick="deleteSubmission('${item.id}')">Delete Submission</button>
+
+    </div>
+
+  `).join("");
+
+}
+
+["adminSearch","adminCategory","adminType"].forEach(id => {
+
+  document.getElementById(id).addEventListener("input", renderAdminListings);
+
+  document.getElementById(id).addEventListener("change", renderAdminListings);
+
+});
+
+// =====================================
+
+// 8. DELETE PRIVATE AND PUBLIC RECORD
+
+// =====================================
+
+async function deleteSubmission(id) {
+
+  if (!isAdmin || !auth.currentUser || auth.currentUser.uid !== ADMIN_UID) return;
+
+  if (!confirm("Are you sure you want to delete this submission?")) return;
+
+  try {
+
+    const batch = db.batch();
+
+    batch.delete(db.collection("submissions").doc(id));
+
+    batch.delete(db.collection("publicListings").doc(id));
+
+    await batch.commit();
+
+    await loadAdminListings();
+
+    await loadPublicListings();
+
+  } catch(error) {
+
+    console.error(error);
+
+    alert("Could not delete this submission.");
+
+  }
+
+}
+
+// =====================================
+
+// 9. START WEBSITE
+
+// =====================================
+
+loadPublicListings();
+
+</script>
+
 </body>
+
 </html>
