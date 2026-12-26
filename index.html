@@ -277,7 +277,27 @@ ask for help and support each other.
 </div>
 
 <div class="card">
+<div class="search-box">
+  <h2>🔍 Find People Who Need Help</h2>
+  <p>Select a category to find help requests.</p>
 
+  <select id="searchCategory">
+    <option value="">All Categories</option>
+    <option>Education</option>
+    <option>Technology</option>
+    <option>Transport</option>
+    <option>Healthcare Support</option>
+    <option>Food</option>
+    <option>Home Services</option>
+    <option>Other</option>
+  </select>
+
+  <button id="searchButton">Search</button>
+  <button id="clearSearchButton" class="clear-search">Clear Search</button>
+  <p id="searchMessage"></p>
+
+</div>
+  
   <h2>Want to Help Someone?</h2>
 
   <p>Share your skills and make a difference.</p>
@@ -782,15 +802,7 @@ async function loadPublicListings() {
 
     }
 
-    requests.forEach(item => {
-
-      $("publicRequests").appendChild(
-
-        createListing(item, "Looking for help")
-
-      );
-
-    });
+    displayRequests(requests);
 
     offers.forEach(item => {
 
@@ -823,7 +835,42 @@ async function loadPublicListings() {
   }
 
 }
+function displayRequests(list) {
+  const container = $("publicRequests");
+  container.replaceChildren();
 
+  if (!list.length) {
+    container.textContent = "No people found in this category.";
+    return;
+  }
+
+  list.forEach(item => {
+    container.appendChild(
+      createListing(item, "Looking for help")
+    );
+  });
+}
+
+$("searchButton").addEventListener("click", () => {
+  const category = $("searchCategory").value;
+
+  const filtered = category
+    ? requests.filter(item =>
+        normalize(item.category) === normalize(category)
+      )
+    : requests;
+
+  displayRequests(filtered);
+
+  $("searchMessage").textContent =
+    filtered.length + " help request(s) found.";
+});
+
+$("clearSearchButton").addEventListener("click", () => {
+  $("searchCategory").value = "";
+  $("searchMessage").textContent = "";
+  displayRequests(requests);
+});
 // MATCHING SYSTEM
 
 function showMatches() {
