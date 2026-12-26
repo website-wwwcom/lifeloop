@@ -796,90 +796,52 @@ function createListing(item, type) {
 
 }
 
+
 async function loadPublicListings() {
 
-  $("publicRequests").textContent = "Loading...";
-
-  $("publicOffers").textContent = "Loading...";
-
-  $("matches").textContent = "Loading...";
+  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+    $("publicRequests").textContent = "🔒 Admin access only.";
+    $("publicOffers").textContent = "🔒 Admin access only.";
+    $("matches").textContent = "🔒 Admin access only.";
+    return;
+  }
 
   try {
-
     const [requestSnapshot, offerSnapshot] = await Promise.all([
-
-      getDocs(collection(db, "public_requests")),
-
-      getDocs(collection(db, "public_offers"))
-
+      getDocs(collection(db, "help_requests")),
+      getDocs(collection(db, "help_offers"))
     ]);
 
     requests = requestSnapshot.docs.map(d => ({
-
       id: d.id,
-
       ...d.data()
-
     }));
 
     offers = offerSnapshot.docs.map(d => ({
-
       id: d.id,
-
       ...d.data()
-
     }));
-
-    $("publicRequests").replaceChildren();
-
-    $("publicOffers").replaceChildren();
-
-    if (!requests.length) {
-
-      $("publicRequests").textContent = "No requests yet.";
-
-    }
-
-    if (!offers.length) {
-
-      $("publicOffers").textContent = "No offers yet.";
-
-    }
 
     displayRequests(requests);
 
+    $("publicOffers").replaceChildren();
+
     offers.forEach(item => {
-
       $("publicOffers").appendChild(
-
         createListing(item, "Offering help")
-
       );
-
     });
 
     showMatches();
 
   } catch (error) {
-
     console.error(error);
-
-    $("publicRequests").textContent =
-
-      "Could not load requests.";
-
-    $("publicOffers").textContent =
-
-      "Could not load offers.";
-
-    $("matches").textContent =
-
-      "Could not load matches. Check Firebase rules.";
-
+    $("publicRequests").textContent = "Could not load private requests.";
+    $("publicOffers").textContent = "Could not load private offers.";
+    $("matches").textContent = "Could not load matches.";
   }
-
 }
-function displayRequests(list) {
+
   const container = $("publicRequests");
   container.replaceChildren();
 
