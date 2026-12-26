@@ -1,557 +1,322 @@
 
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>LIFELOOP - Connect Help Grow</title>
 
 <style>
-
 * {
-
   margin: 0;
-
   padding: 0;
-
   box-sizing: border-box;
+}
 
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-
   font-family: Arial, sans-serif;
-
-  background: #f0fdf4;
-
-  color: #153c29;
-
+  background: #F0FDF4;
+  color: #153C29;
   overflow-x: hidden;
-
 }
 
-/* INTRO ANIMATION */
+/* OPENING SCREEN */
 
 #intro {
-
   position: fixed;
-
   inset: 0;
-
-  background: radial-gradient(circle, #14532d, #052e16, #02190c);
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  flex-direction: column;
-
   z-index: 9999;
-
-  animation: introExit 1s ease 4s forwards;
-
-}
-
-.hands {
-  width: 200px;
-  height: 120px;
+  background: linear-gradient(135deg, #052E16, #166534);
   display: flex;
-  align-items: center;
   justify-content: center;
-}
-
-.hand {
-  font-size: 90px;
-  filter: drop-shadow(0 0 15px #4ade80);
-  animation: handshake 2s ease forwards;
-}
-
-@keyframes handshake {
-  0% {
-    transform: scale(0.2) rotate(-30deg);
-    opacity: 0;
-  }
-  50% {
-    transform: scale(1.2) rotate(10deg);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1);
-  }
+  align-items: center;
+  flex-direction: column;
+  animation: introExit 1s ease 4s forwards;
 }
 
 .intro-title {
-
   color: white;
-
-  font-size: 37px;
-
-  letter-spacing: 7px;
-
-  margin-top: 30px;
-
+  font-size: clamp(40px, 9vw, 65px);
+  font-weight: 900;
+  letter-spacing: 9px;
   opacity: 0;
-
-  animation: appear 1s ease 1s forwards;
-
+  animation: textAppear 1.5s ease forwards;
 }
 
 .intro-sub {
-
-  color: #86efac;
-
+  color: #86EFAC;
+  font-size: 13px;
   letter-spacing: 5px;
-
-  font-size: 12px;
-
-  margin-top: 15px;
-
+  margin-top: 18px;
   opacity: 0;
-
-  animation: appear 1s ease 2s forwards;
-
+  animation: textAppear 1.5s ease .7s forwards;
 }
 
-.loader {
-
-  width: 130px;
-
-  height: 3px;
-
-  background: #14532d;
-
-  margin-top: 40px;
-
-  overflow: hidden;
-
-}
-
-.loader::after {
-
-  content: "";
-
-  display: block;
-
-  height: 100%;
-
-  width: 0;
-
-  background: #4ade80;
-
-  animation: loading 2s ease 1.5s forwards;
-
-}
-
-.hands {
-  width: 200px;
-  height: 120px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hand {
-  font-size: 90px;
-  filter: drop-shadow(0 0 15px #4ade80);
-  animation: handshake 2s ease forwards;
-}
-
-@keyframes handshake {
-  0% {
-    transform: scale(0.2) rotate(-30deg);
+@keyframes textAppear {
+  from {
     opacity: 0;
+    transform: translateY(20px);
   }
-  50% {
-    transform: scale(1.2) rotate(10deg);
+  to {
     opacity: 1;
+    transform: translateY(0);
   }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes appear {
-
-  to { opacity: 1; }
-
-}
-
-@keyframes loading {
-
-  to { width: 100%; }
-
 }
 
 @keyframes introExit {
-
   to {
-
     opacity: 0;
-
     visibility: hidden;
-
+    pointer-events: none;
   }
-
 }
 
-/* WEBSITE */
+/* HEADER */
 
 header {
-
   padding: 20px 7%;
-
   display: flex;
-
   justify-content: space-between;
-
   align-items: center;
-
   background: white;
-
   box-shadow: 0 3px 15px #00000010;
-
+  position: relative;
+  z-index: 10;
 }
 
 .brand {
-
   font-size: 25px;
-
   font-weight: 900;
-
-  color: #15803d;
-
+  color: #15803D;
 }
 
 nav a {
-
   text-decoration: none;
-
-  color: #153c29;
-
+  color: #153C29;
   margin-left: 20px;
-
   font-size: 14px;
-
   font-weight: bold;
-
+  transition: .3s;
 }
 
+nav a:hover {
+  color: #16A34A;
+}
+
+/* HERO */
+
 .hero {
-
   min-height: 85vh;
-
   padding: 100px 8%;
-
   display: flex;
-
   align-items: center;
-
-  background: linear-gradient(135deg,#dcfce7,#f0fdf4);
-
+  background: linear-gradient(135deg, #DCFCE7, #F0FDF4);
 }
 
 .hero-content {
-
   max-width: 650px;
-
   animation: slideUp 1s ease;
-
 }
 
 .hero h1 {
-
   font-size: clamp(42px, 8vw, 75px);
-
   line-height: 1.1;
-
 }
 
 .hero h1 span {
-
-  color: #16a34a;
-
+  color: #16A34A;
 }
 
 .hero p {
-
-  color: #47735a;
-
+  color: #47735A;
   font-size: 18px;
-
   line-height: 1.7;
-
   margin: 25px 0;
-
 }
 
 @keyframes slideUp {
-
   from {
-
     opacity: 0;
-
     transform: translateY(50px);
-
   }
-
   to {
-
     opacity: 1;
-
     transform: translateY(0);
-
   }
-
 }
 
+/* BUTTONS */
+
 .btn {
-
   display: inline-block;
-
   padding: 15px 27px;
-
   border-radius: 12px;
-
-  background: #16a34a;
-
+  background: #16A34A;
   color: white;
-
   text-decoration: none;
-
   font-weight: bold;
-
   margin: 5px;
-
   transition: .3s;
-
   border: none;
-
   cursor: pointer;
-
 }
 
 .btn:hover {
-
   background: #166534;
-
   transform: translateY(-4px);
-
 }
 
 .btn-light {
-
   background: white;
-
-  color: #15803d;
-
-  border: 1px solid #86efac;
-
+  color: #15803D;
+  border: 1px solid #86EFAC;
 }
 
+/* HELP SECTION */
+
 section {
-
   padding: 75px 8%;
-
 }
 
 .section-title {
-
   text-align: center;
-
   font-size: 35px;
-
   margin-bottom: 40px;
-
 }
 
 .cards {
-
   display: grid;
-
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 22px;
-
 }
 
 .card {
-
   background: white;
-
   padding: 35px 25px;
-
   border-radius: 20px;
-
   text-align: center;
-
-  box-shadow: 0 8px 30px #14532d10;
-
+  box-shadow: 0 8px 30px #14532D10;
   transition: .3s;
-
 }
 
 .card:hover {
-
   transform: translateY(-10px);
-
-  box-shadow: 0 15px 30px #14532d20;
-
+  box-shadow: 0 15px 30px #14532D20;
 }
 
 .card .emoji {
-
   font-size: 45px;
-
   margin-bottom: 18px;
-
 }
 
 .card h3 {
-
   margin-bottom: 12px;
-
-  color: #15803d;
-
+  color: #15803D;
 }
 
 .card p {
-
-  color: #647c6c;
-
+  color: #647C6C;
   line-height: 1.6;
-
 }
 
+/* ABOUT */
+
 .about {
-
-  background: #14532d;
-
+  background: #14532D;
   color: white;
-
   text-align: center;
-
 }
 
 .about p {
-
   max-width: 650px;
-
   margin: auto;
-
   line-height: 1.8;
-
-  color: #dcfce7;
-
+  color: #DCFCE7;
 }
+
+/* FOOTER */
 
 footer {
-
   text-align: center;
-
   padding: 30px;
-
-  background: #052e16;
-
-  color: #bbf7d0;
-
+  background: #052E16;
+  color: #BBF7D0;
 }
 
-@media(max-width:650px) {
+footer p {
+  margin-top: 10px;
+}
 
+/* MOBILE */
+
+@media(max-width: 650px) {
   header {
-
     flex-direction: column;
-
     gap: 15px;
-
   }
 
   nav a {
-
     margin: 0 7px;
-
     font-size: 12px;
-
   }
 
   .hero {
-
     min-height: 75vh;
-
     padding: 65px 7%;
-
   }
 
+  .intro-title {
+    letter-spacing: 5px;
+  }
 }
-
 </style>
-
 </head>
 
 <body>
 
-<!-- OPENING ANIMATION -->
+<!-- OPENING SCREEN -->
 
 <div id="intro">
-  <div class="hands">
-    <div class="hand left-hand">🤝</div>
-  </div>
-
   <h1 class="intro-title">LIFELOOP</h1>
   <p class="intro-sub">CONNECT • HELP • GROW</p>
-  <div class="loader"></div>
 </div>
 
 <!-- HEADER -->
 
 <header>
-
-  <div class="brand">🌱 LIFELOOP</div>
+  <div class="brand">LIFELOOP</div>
 
   <nav>
-
     <a href="#home">Home</a>
-
     <a href="#help">Help</a>
-
     <a href="#about">About</a>
-
   </nav>
-
 </header>
 
 <!-- HERO -->
 
 <div class="hero" id="home">
-
   <div class="hero-content">
 
-    <h1>Together We Can <span>Make Life Better.</span></h1>
+    <h1>
+      Together We Can
+      <span>Make Life Better.</span>
+    </h1>
 
     <p>
-
       A community where people connect,
-
       share their needs and help each other.
-
       Small acts of kindness create big changes.
-
     </p>
 
     <a href="#help" class="btn">Explore LIFELOOP</a>
-
     <a href="#about" class="btn btn-light">Learn More</a>
 
   </div>
-
 </div>
 
 <!-- HELP SECTION -->
@@ -563,33 +328,30 @@ footer {
   <div class="cards">
 
     <div class="card">
-
       <div class="emoji">🤝</div>
-
       <h3>Get Help</h3>
-
-      <p>Share what you need and connect with people who can help.</p>
-
+      <p>
+        Share what you need and connect
+        with people who can help.
+      </p>
     </div>
 
     <div class="card">
-
       <div class="emoji">❤️</div>
-
       <h3>Give Help</h3>
-
-      <p>Offer your time, skills and support to others.</p>
-
+      <p>
+        Offer your time, skills and support
+        to others.
+      </p>
     </div>
 
     <div class="card">
-
       <div class="emoji">🌍</div>
-
       <h3>Build Community</h3>
-
-      <p>Connect with people and make a positive difference.</p>
-
+      <p>
+        Connect with people and make
+        a positive difference.
+      </p>
     </div>
 
   </div>
@@ -603,29 +365,21 @@ footer {
   <h2 class="section-title">About LIFELOOP</h2>
 
   <p>
-
     LIFELOOP is built on one simple idea:
-
     everyone deserves help, and everyone
-
     has something valuable to offer.
-
     Together, we can build a better community.
-
   </p>
 
 </section>
 
+<!-- FOOTER -->
+
 <footer>
-
-  <h2>LIFELOOP 🌱</h2>
-
+  <h2>LIFELOOP</h2>
   <p>Connect • Help • Grow</p>
-
   <p>© 2026 LIFELOOP. All rights reserved.</p>
-
 </footer>
 
 </body>
-
 </html>
